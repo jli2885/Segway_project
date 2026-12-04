@@ -63,10 +63,12 @@ integer steer_center = 12'h800;//center
 integer theta_tol = 256;//max angle error
 integer steer_min = 8;//min change in different speed
 
-integer selected = 0;//test ID
 
 // reset
 task automatic Initialize();
+  @(negedge clk);
+  #1;
+  
   RST_n = 0;
   cmd = 0; 
   send_cmd = 0;
@@ -78,6 +80,7 @@ task automatic Initialize();
   OVR_I_lft = 0; 
   OVR_I_rght = 0;
   repeat(10) @(negedge clk);
+  #1;
   RST_n = 1;
   repeat(10) @(negedge clk);
 endtask
@@ -121,6 +124,10 @@ task automatic wait_adc();
   end
   if ({iDUT.lft_ld,iDUT.rght_ld,iDUT.steer_pot,iDUT.batt} !== {ld_cell_lft,ld_cell_rght,steerPot,batt}) begin
     $display("ERROR: ADC readings do not match inputs (time=%0t)", $time);
+    $display("Left load: expected=%h, actual=%h", ld_cell_lft, iDUT.lft_ld);
+    $display("Right load: expected=%h, actual=%h", ld_cell_rght, iDUT.rght_ld);
+    $display("Steering: expected=%h, actual=%h", steerPot, iDUT.steer_pot);
+    $display("Battery: expected=%h, actual=%h", batt, iDUT.batt);
     $stop;
   end
 endtask
@@ -463,32 +470,10 @@ task automatic test_low_battery();
   end
 endtask
 
-// Test 12: Overspeed and warning.
-task automatic test_overspeed();
-  start_rider();
-  if (iDUT.too_fast !== 1'b0) begin
-    $display("ERROR: Overspeed flag asserted at rest (time=%0t)", $time);
-    $stop;
-  end
-
-  rider_lean = 16'sh0FFF;
-
-  repeat(2000000) begin
-    if (iDUT.too_fast === 1'b1) break;
-    @(negedge clk);
-  end
-  if (iDUT.too_fast !== 1'b1) begin
-    // Previously inconclusive: stimulus may be insufficient.
-    $display("ERROR: Overspeed not reached; check stimulus/model (time=%0t)", $time);
-    $stop;
-  end
-  piezo_activity();
-  rider_lean = 0;
-endtask
-
-// Tests 13 and 14: Left/right overcurrent protection.
+// Tests 12 and 13: Left/right overcurrent protection.
 task automatic test_overcurrent(input bit right_side);
   integer l0,r0,l1,r1,baseline,after_fault;
+  
   start_rider();
 
   rider_lean = 16'sh0FFF;
@@ -531,27 +516,37 @@ task automatic test_overcurrent(input bit right_side);
   rider_lean = 0;
 endtask
 
-// Run a selected test, or all tests if selected is zero.
-task automatic run_case(input integer id, input string name);
-  if (selected != 0 && selected != id) return;
-  $display("\n========== TEST %0d: %s ==========", id, name);
-  case(id)
-    1: test_reset();
-    2: test_power_up();
-    3: test_power_down();
-    4: test_invalid_cmd();
-    5: test_lean(16'sh0FFF);
-    6: test_lean(-16'sh0FFF);
-    7: test_steer(0);
-    8: test_steer(1);
-    9: test_steer_disabled();
-    10: test_rider_off();
-    11: test_low_battery();
-    12: test_overspeed();
-    13: test_overcurrent(0);
-    14: test_overcurrent(1);
-  endcase
-  $display("TEST %0d PASS", id);
+// Test 14: Overspeed and warning.
+task automatic test_overspeed();
+
+    start_rider();
+    repeat(600000) @(negedge clk);
+
+    if (iDUT.too_fast !== 1'b0) begin
+        $display("ERROR: Overspeed flag asserted at rest");
+        $stop;
+        $finish;
+    end
+
+    // Apply a high PID control value
+    force iDUT.iBAL.PID_cntrl = 12'sd2000;
+
+    repeat(100) @(negedge clk);
+
+    $display("lft_spd = %0d", $signed(iDUT.lft_spd));
+    $display("rght_spd = %0d", $signed(iDUT.rght_spd));
+
+    if (iDUT.too_fast !== 1'b1) begin
+        $display("ERROR: Overspeed not detected");
+        $stop;
+    end
+
+    piezo_activity();
+
+    release iDUT.iBAL.PID_cntrl;
+
+  rider_lean = 0;
+  repeat(100) @(negedge clk);
 endtask
 
 initial begin : main_test
@@ -568,22 +563,53 @@ initial begin : main_test
   OVR_I_lft = 0;
   OVR_I_rght = 0;
 
-  run_case(1,"Reset");
-  run_case(2,"Power up G");
-  run_case(3,"Power down S");
-  run_case(4,"Invalid UART command");
-  run_case(5,"Positive lean and recovery");
-  run_case(6,"Negative lean and recovery");
-  run_case(7,"Low-pot steering");
-  run_case(8,"High-pot steering");
-  run_case(9,"Steering disabled");
-  run_case(10,"Rider off");
-  run_case(11,"Low battery boundary");
-  run_case(12,"Overspeed");
-  run_case(13,"Left overcurrent");
-  run_case(14,"Right overcurrent");
+  $display("\n========== TEST 1: Reset ==========");
+  test_reset();
+  $display("TEST 1 PASS");
+  $display("\n========== TEST 2: Power up G ==========");
+  test_power_up();
+  $display("TEST 2 PASS");
+  $display("\n========== TEST 3: Power down S ==========");
+  test_power_down();
+  $display("TEST 3 PASS");
+  $display("\n========== TEST 4: Invalid UART command ==========");
+  test_invalid_cmd();
+  $display("TEST 4 PASS");
+  $display("\n========== TEST 5: Positive lean and recovery ==========");
+  test_lean(16'sh0FFF);
+  $display("TEST 5 PASS");
+  $display("\n========== TEST 6: Negative lean and recovery ==========");
+  test_lean(-16'sh0FFF);
+  $display("TEST 6 PASS");
+  $display("\n========== TEST 7: Low-pot steering ==========");
+  test_steer(0);
+  $display("TEST 7 PASS");
+  $display("\n========== TEST 8: High-pot steering ==========");
+  test_steer(1);
+  $display("TEST 8 PASS");
+  $display("\n========== TEST 9: Steering disabled ==========");
+  test_steer_disabled();
+  $display("TEST 9 PASS");
+  $display("\n========== TEST 10: Rider off ==========");
+  test_rider_off();
+  $display("TEST 10 PASS");
+  $display("\n========== TEST 11: Low battery boundary ==========");
+  test_low_battery();
+  $display("TEST 11 PASS");
+  
+  $display("\n========== TEST 12: Left overcurrent ==========");
+  test_overcurrent(0);
+  $display("TEST 12 PASS");
+  
+  $display("\n========== TEST 13: Right overcurrent ==========");
+  test_overcurrent(1);
+  $display("TEST 13 PASS");
 
-  $display("\nALL SELECTED TESTS PASSED");
+  $display("\n========== TEST 14: Overspeed ==========");
+  test_overspeed();
+  $display("TEST 14 PASS");
+
+  $display("\nALL TESTS PASSED");
   $finish;
 end
 

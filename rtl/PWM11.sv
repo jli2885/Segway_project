@@ -1,65 +1,64 @@
-module PWM11 (
-    input  logic        clk,
-    input  logic        rst_n,
-    input  logic [10:0] duty,
-    output logic        PWM1,
-    output logic        PWM2,
-    output logic        PWM_synch,
-    output logic        ovr_I_blank
+module PWM11(
+    input logic clk,
+    input logic rst_n,
+    input logic [10:0] duty,
+    
+    output logic PWM1,
+    output logic PWM2,
+    output logic PWM_synch,
+    output logic ovr_I_blank
 );
 
-    localparam logic [10:0] NONOVERLAP = 11'h040;
+parameter NONOVERLAP = 11'h040;
 
-    logic [10:0] cnt;
+logic [10:0] cnt;
 
-    logic set_pwm1;
-    logic rst_pwm1;
-    logic set_pwm2;
-    logic rst_pwm2;
+always@(posedge clk or negedge rst_n) begin
+    if(!rst_n)
+        cnt <= 11'd0;
+    else if(cnt<11'd2047)
+        cnt <= cnt + 1'b1;
+    else
+        cnt <= 11'd0;
+end
 
+assign PWM_synch = ~|cnt;
+assign ovr_I_blank = ((NONOVERLAP<cnt)&&(NONOVERLAP+128>cnt))|((NONOVERLAP+duty<cnt)&&(NONOVERLAP+duty+128>cnt));
 
-    // 11-bit free-running counter
-    always_ff @(posedge clk, negedge rst_n) begin
-        if (!rst_n)
-            cnt <= 11'h000;
-        else
-            cnt <= cnt + 11'd1;
-    end
+logic S2;
+logic R2;
+logic S1;
+logic R1;
 
+assign S2 = (cnt >= duty + NONOVERLAP) ? 1 : 0;
+assign R2 = &cnt;
+assign S1 = (cnt >= NONOVERLAP) ? 1 : 0;
+assign R1 = (cnt >= duty) ? 1 : 0;
 
-    // PWM1 control
-    assign set_pwm1 = (cnt >= NONOVERLAP);
-    assign rst_pwm1 = (cnt >= duty);
+always@(posedge clk or negedge rst_n)  begin
+    if(!rst_n)
+        PWM2 <= 1'b0;
+    else if(S2 && !R2)
+        PWM2 <= 1'b1;
+    else if(S2 && R2)
+        PWM2 <= 1'b0;
+    //else if(!S2 && !R2)
+        //PWM2 = PWM2;
+    //else
+        //PWM2 <= 1'bx;
+end
 
-    always_ff @(posedge clk, negedge rst_n) begin
-        if (!rst_n)
-            PWM1 <= 1'b0;
-        else if (rst_pwm1)
-            PWM1 <= 1'b0;
-        else if (set_pwm1)
-            PWM1 <= 1'b1;
-    end
-
-
-    // PWM2 control
-    assign set_pwm2 = (cnt >= (duty + NONOVERLAP));
-    assign rst_pwm2 = ~|cnt;
-
-    always_ff @(posedge clk, negedge rst_n) begin
-        if (!rst_n)
-            PWM2 <= 1'b0;
-        else if (rst_pwm2)
-            PWM2 <= 1'b0;
-        else if (set_pwm2)
-            PWM2 <= 1'b1;
-    end
-
-
-    // one pulse at the beginning of every PWM cycle
-    assign PWM_synch = ~|cnt;
-
-
-    // blank first 128 clocks of each PWM pulse
-    assign ovr_I_blank = ((cnt >= NONOVERLAP) && (cnt < NONOVERLAP + 11'd128)) || ((cnt >= (duty + NONOVERLAP)) && (cnt < (duty + NONOVERLAP + 11'd128)));
+always@(posedge clk or negedge rst_n)  begin
+    if(!rst_n)
+        PWM1 <= 1'b0;
+    else if(S1 && !R1)
+        PWM1 <= 1'b1;
+    else if(S1 && R1)
+        PWM1 <= 1'b0;
+    //else if(!S1 && !R1)
+        //PWM1 = PWM1;
+    //else
+        //PWM1 <= 1'bx;
+end
 
 endmodule
