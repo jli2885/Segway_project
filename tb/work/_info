@@ -1,0 +1,537 @@
+m255
+K4
+z2
+13
+!s112 1.1
+!i10d 8192
+!i10e 25
+!i10f 100
+cModel Technology
+dD:/ModelSim/examples
+T_opt
+!s110 1796401059
+VUUGWQ3@^9JjR[^kJF=SIQ0
+04 9 4 work Segway_tb fast 0
+=1-bceca019e17e-6b12e7a3-21b-3b10
+o-quiet -auto_acc_if_foreign -work work +acc
+Z0 tCvgOpt 0
+n@_opt
+OL;O;10.6e;65
+vA2D_intf
+Z1 DXx6 sv_std 3 std 0 22 AD7iAPLo6nTIKk<N0eo=D3
+Z2 !s110 1796401052
+!i10b 1
+!s100 ;j<Z3GD;WkW2Zi:V2N:Z90
+IPI?@JjenjC?^ldI>S03ki2
+Z3 VDg1SIo80bB@j0V0VzS_@n1
+!s105 A2D_intf_sv_unit
+S1
+Z4 dD:/wisc/ECE551/Segway_project-main/tb
+Z5 w1796385900
+8D:/wisc/ECE551/Segway_project-main/rtl/A2D_intf.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/A2D_intf.sv
+L0 1
+Z6 OL;L;10.6e;65
+r1
+!s85 0
+31
+Z7 !s108 1796401052.000000
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/A2D_intf.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/A2D_intf.sv|
+!i113 1
+Z8 o-work work -sv -L mtiAvm -L mtiRnm -L mtiOvm -L mtiUvm -L mtiUPF -L infact
+R0
+n@a2@d_intf
+vADC128S_FC
+R1
+R2
+!i10b 1
+!s100 B6P?gCUK8KQ;0?K@0B?eT1
+IN_m7z;QD`67EC>kTbd_6Q2
+R3
+!s105 ADC128S_FC_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/ADC128S_FC.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/ADC128S_FC.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/ADC128S_FC.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/ADC128S_FC.sv|
+!i113 1
+R8
+R0
+n@a@d@c128@s_@f@c
+vAuth_blk
+R1
+R2
+!i10b 1
+!s100 `PQ6F5J;iSI@_P>zH^bKQ3
+I<l3P4OeJbG7bAWPS80g_82
+R3
+!s105 Auth_blk_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/Auth_blk.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/Auth_blk.sv
+L0 2
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/Auth_blk.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/Auth_blk.sv|
+!i113 1
+R8
+R0
+n@auth_blk
+vbalance_cntrl
+R1
+R2
+!i10b 1
+!s100 a9c>S46^3;UeEkO1:8`zo1
+I2=@0V?LaRGRVOz<91[TKo2
+R3
+!s105 balance_cntrl_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/balance_cntrl.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/balance_cntrl.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/balance_cntrl.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/balance_cntrl.sv|
+!i113 1
+R8
+R0
+vinert_intf
+R1
+R2
+!i10b 1
+!s100 8bci23Ncjj_oMn:>71WU?0
+I1Q1Z1dKCmNXP9`:z4C5iH2
+R3
+!s105 inert_intf_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/inert_intf.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/inert_intf.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/inert_intf.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/inert_intf.sv|
+!i113 1
+R8
+R0
+vinertial_integrator
+R1
+R2
+!i10b 1
+!s100 D6lG15oMX3UW_ZVkgHn>53
+IQcXL]<i<5Yl@Ibeh1KFZR1
+R3
+!s105 inertial_integrator_sv_unit
+S1
+R4
+w1796285588
+8D:/wisc/ECE551/Segway_project-main/rtl/inertial_integrator.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/inertial_integrator.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/inertial_integrator.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/inertial_integrator.sv|
+!i113 1
+R8
+R0
+vmtr_drv
+R1
+R2
+!i10b 1
+!s100 VYWlV<EeR__aN06Cz:2?;2
+IA;O2a2z0Fk4le50=DY9PT1
+R3
+!s105 mtr_drv_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/mtr_drv.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/mtr_drv.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/mtr_drv.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/mtr_drv.sv|
+!i113 1
+R8
+R0
+vPID
+R1
+R2
+!i10b 1
+!s100 L20L:JL47cX5kSL9`_KPo0
+I3Q9ShclN7h^F0lJ7k^WDN2
+R3
+!s105 PID_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/PID.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/PID.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/PID.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/PID.sv|
+!i113 1
+R8
+R0
+n@p@i@d
+vpiezo_drv
+R1
+R2
+!i10b 1
+!s100 3fFlQc0BS_c<bjbUSZLWe3
+I`Nnlco0=>YJazbeRTDBBh1
+R3
+!s105 piezo_drv_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/piezo_drv.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/piezo_drv.sv
+L0 3
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/piezo_drv.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/piezo_drv.sv|
+!i113 1
+R8
+R0
+vPWM11
+R1
+R2
+!i10b 1
+!s100 Q1K^6^][nCBl_^ZSmXS5^3
+ImAUE;MeMA6S53f9D>;XBT1
+R3
+!s105 PWM11_sv_unit
+S1
+R4
+R5
+8D:\wisc\ECE551\Segway_project-main\rtl\PWM11.sv
+FD:\wisc\ECE551\Segway_project-main\rtl\PWM11.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:\wisc\ECE551\Segway_project-main\rtl\PWM11.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:\wisc\ECE551\Segway_project-main\rtl\PWM11.sv|
+!i113 1
+R8
+R0
+n@p@w@m11
+vrst_synch
+R1
+R2
+!i10b 1
+!s100 YjXoX4J`o4NK9_o5Ab8B@3
+IID[B[P0IH=jkhRbYSIhM=2
+R3
+!s105 rst_synch_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/rst_synch.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/rst_synch.sv
+L0 3
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/rst_synch.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/rst_synch.sv|
+!i113 1
+R8
+R0
+vSegway
+R1
+R2
+!i10b 1
+!s100 i0@U6OWYDLDBik9Gk5jDf0
+I>=mWI?Q>bMF<[knMWcSjY1
+R3
+!s105 Segway_sv_unit
+S1
+R4
+w1796386139
+8D:/wisc/ECE551/Segway_project-main/rtl/Segway.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/Segway.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/Segway.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/Segway.sv|
+!i113 1
+R8
+R0
+n@segway
+vSegway_tb
+R1
+R2
+!i10b 1
+!s100 zReYM0[5<SREjOGA6]n1o3
+IgH^O;k4]2KoX<;HbX`V>N3
+R3
+!s105 Segway_tb_sv_unit
+S1
+R4
+w1796401046
+8D:\wisc\ECE551\Segway_project-main\tb\Segway_tb.sv
+FD:\wisc\ECE551\Segway_project-main\tb\Segway_tb.sv
+L0 2
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:\wisc\ECE551\Segway_project-main\tb\Segway_tb.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:\wisc\ECE551\Segway_project-main\tb\Segway_tb.sv|
+!i113 1
+R8
+R0
+n@segway_tb
+vSegwayMath
+R1
+Z9 !s110 1796401053
+!i10b 1
+!s100 JH539H<?P;Zd^OeTgah3z1
+I=;m5Eo9]Y]`1zlU5[T6iQ1
+R3
+!s105 SegwayMath_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/SegwayMath.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/SegwayMath.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R7
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/SegwayMath.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/SegwayMath.sv|
+!i113 1
+R8
+R0
+n@segway@math
+vSegwayModel
+R1
+R9
+!i10b 1
+!s100 Y>mZ0c9RY;4LEE@88ikY53
+I^@P>f:OHgcM=9zb4@>fO;3
+R3
+!s105 SegwayModel_sv_unit
+S1
+R4
+w1796386091
+8D:/wisc/ECE551/Segway_project-main/rtl/SegwayModel.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/SegwayModel.sv
+L0 2
+R6
+r1
+!s85 0
+31
+Z10 !s108 1796401053.000000
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/SegwayModel.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/SegwayModel.sv|
+!i113 1
+R8
+R0
+n@segway@model
+vSPI_ADC128S
+R1
+R9
+!i10b 1
+!s100 ;E62=i88@ghW83DU@9;CK1
+IRTE61Y2:fB=Uf;1H@Tehh0
+R3
+!s105 SPI_ADC128S_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/SPI_ADC128S.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/SPI_ADC128S.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R10
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/SPI_ADC128S.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/SPI_ADC128S.sv|
+!i113 1
+R8
+R0
+n@s@p@i_@a@d@c128@s
+vSPI_main
+R1
+R9
+!i10b 1
+!s100 c8bi3^cODVXego`cdWd2O2
+I:a?HY7?gZodC^RYS0<kac3
+R3
+!s105 SPI_main_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/SPI_main.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/SPI_main.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R10
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/SPI_main.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/SPI_main.sv|
+!i113 1
+R8
+R0
+n@s@p@i_main
+vsteer_en
+R1
+R9
+!i10b 1
+!s100 FTzX<4J31OW5lagD0>L=C0
+I@SBVKE_VkV;7ZQZc7KJa@0
+R3
+!s105 steer_en_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/steer_en.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/steer_en.sv
+L0 2
+R6
+r1
+!s85 0
+31
+R10
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/steer_en.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/steer_en.sv|
+!i113 1
+R8
+R0
+vsteer_en_SM
+R1
+R9
+!i10b 1
+!s100 0EaE_TSkCF?zEm3j1<Fzn2
+IgBzAlPajY3ka<mAd744Xh3
+R3
+!s105 steer_en_SM_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/steer_en_SM.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/steer_en_SM.sv
+L0 3
+R6
+r1
+!s85 0
+31
+R10
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/steer_en_SM.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/steer_en_SM.sv|
+!i113 1
+R8
+R0
+nsteer_en_@s@m
+vUART_rx
+R1
+R9
+!i10b 1
+!s100 [7@[3T5jKY2BEX]8Mg^Vm0
+IQ01[Bg17bbi[[BhVAdg?P0
+R3
+!s105 UART_rx_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/UART_rx.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/UART_rx.sv
+L0 2
+R6
+r1
+!s85 0
+31
+R10
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/UART_rx.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/UART_rx.sv|
+!i113 1
+R8
+R0
+n@u@a@r@t_rx
+vUART_tx
+R1
+R9
+!i10b 1
+!s100 AGIQK7T8nOe6:3cSj0h1K2
+IoGZ1=O54P[_2m[S7MKJ`j3
+R3
+!s105 UART_tx_sv_unit
+S1
+R4
+R5
+8D:/wisc/ECE551/Segway_project-main/rtl/UART_tx.sv
+FD:/wisc/ECE551/Segway_project-main/rtl/UART_tx.sv
+L0 1
+R6
+r1
+!s85 0
+31
+R10
+!s107 D:/wisc/ECE551/Segway_project-main/rtl/UART_tx.sv|
+!s90 -reportprogress|300|-work|work|-novopt|-sv|-stats=none|D:/wisc/ECE551/Segway_project-main/rtl/UART_tx.sv|
+!i113 1
+R8
+R0
+n@u@a@r@t_tx

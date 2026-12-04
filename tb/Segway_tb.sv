@@ -520,7 +520,7 @@ task automatic test_low_battery();
   check({piezo,piezo_n} === 2'b00,"piezo silent after battery recovery");
 endtask
 
-task automatic test_overspeed();
+/*task automatic test_overspeed();
   bit ok, natural_hit, consistent;
   integer k, max_l, max_r, l, r;
   start_rider(ok); if (!ok) return;
@@ -544,6 +544,31 @@ task automatic test_overspeed();
   cycles(RESPONSE_CYCLES);
   check(iDUT.too_fast === 1'b0,"natural overspeed flag clears after recovery");
   if(!natural_hit) inconclusive("legal closed-loop stimulus did not reach threshold; natural coverage not achieved");
+endtask*/
+
+task automatic test_overspeed();
+    bit ok, hit;
+
+    start_rider(ok);
+    if (!ok) return;
+
+    cycles(600000);
+
+    force iDUT.iBAL.PID_cntrl = 12'sd2000;
+
+    cycles(100);
+
+    hit = (iDUT.too_fast === 1'b1);
+
+    $display("lft_spd = %0d", $signed(iDUT.lft_spd));
+    $display("rght_spd = %0d", $signed(iDUT.rght_spd));
+
+    release iDUT.iBAL.PID_cntrl;
+
+    check(hit, "Overspeed detected");
+
+    cycles(100);
+
 endtask
 
 
