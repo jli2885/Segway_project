@@ -63,6 +63,8 @@ integer rider_load = 12'h800;
 integer steer_center = 12'h800;
 integer theta_tol = 256;
 integer steer_min = 8;
+// Match the steering timer to fast_sim; override when testing a different build.
+integer steer_qual_cycles = iDUT.iSTR.fast_sim ? 32768 : 67108864;
 integer selected = 0;
 integer failures = 0, skips = 0, passed = 0, run_count = 0;
 integer test_errors, test_skips;
@@ -223,20 +225,53 @@ task automatic test_power_up();
                 "PWM outputs initialized");
 endtask
 
+// Test 3 checks that S waits for rider_off and also shuts down when already empty.
+// Load changes go through the ADC model to exercise the steer_en to Auth_blk path.
 task automatic test_power_down();
   bit ok, tx_ok, adc_ok;
   start_rider(ok); if (!ok) return;
-  SendCmd(8'h53,tx_ok); // S
-  if (!tx_ok) return;
+  // Confirm the occupied case reaches Auth_blk before sending the stop command.
+  check(iDUT.rider_off === 1'b0,"rider detected before S");
+  if (iDUT.rider_off !== 1'b0) return;
+  SendCmd(8'h53,tx_ok); if (!tx_ok) return;
   cycles(START_CYCLES);
-  // Some authentication implementations defer shutdown until rider_off.
-  if (iDUT.pwr_up === 1'b1) begin
-    ld_cell_lft = 0; ld_cell_rght = 0;
-    wait_adc(adc_ok); if (!adc_ok) return;
-    cycles(ADC_TIMEOUT);
-    check(iDUT.rider_off === 1'b1,"rider-off detected for deferred stop");
-  end
-  check(iDUT.pwr_up === 1'b0,"system powers down after S (and rider off if required)");
+  check(iDUT.pwr_up === 1'b1,"S keeps power on while the rider is still on");
+
+  // Unload both cells through the ADC model to exercise the rider_off path
+  // through steer_en. The two clocks after wait_adc let the state machines
+  // react before pwr_up is sampled.
+  ld_cell_lft = 0; ld_cell_rght = 0;
+  wait_adc(adc_ok); if (!adc_ok) return;
+  cycles(2);
+  check(iDUT.rider_off === 1'b1,"rider removal reaches Auth_blk");
+  check(iDUT.pwr_up === 1'b0,"pending S powers down after rider removal");
+
+  // Power up with the platform still empty so the next S exercises the
+  // immediate shutdown path with rider_off already asserted.
+  SendCmd(8'h47,tx_ok); if (!tx_ok) return;
+  check(iDUT.pwr_up === 1'b1,"G powers up with no rider");
+  SendCmd(8'h53,tx_ok); if (!tx_ok) return;
+  check(iDUT.pwr_up === 1'b0,"S powers down when the rider is already off");
+endtask
+
+// Test 15 removes the rider after S then G. If G canceled the pending stop,
+// power remains on; a fresh S must still shut it down.
+task automatic test_cancel_stop();
+  bit ok;
+  start_rider(ok); if (!ok) return;
+  check(iDUT.rider_off === 1'b0,"rider detected before the S/G sequence");
+  if (iDUT.rider_off !== 1'b0) return;
+  SendCmd(8'h53,ok); if (!ok) return;
+  check(iDUT.pwr_up === 1'b1,"S is deferred while the rider stays on");
+  SendCmd(8'h47,ok); if (!ok) return;
+  ld_cell_lft = 0; ld_cell_rght = 0;
+  wait_adc(ok); if (!ok) return;
+  cycles(2);
+  check(iDUT.rider_off === 1'b1,"rider is off after the S/G sequence");
+  check(iDUT.pwr_up === 1'b1,"G cancels the pending shutdown");
+  // A fresh S checks that canceling one request did not disable future stops.
+  SendCmd(8'h53,ok); if (!ok) return;
+  check(iDUT.pwr_up === 1'b0,"a fresh S still powers down");
 endtask
 
 task automatic test_invalid_cmd();
@@ -315,6 +350,69 @@ task automatic test_rider_off();
   cycles(ADC_TIMEOUT);
   check(iDUT.rider_off === 1'b1,"rider removal detected");
   check(iDUT.en_steer === 1'b0,"steering disabled after rider removal");
+endtask
+
+// Check every cycle so a short early enable cannot escape detection.
+task automatic check_steering_stays_off(input integer n, input string msg,
+                                         output bit ok);
+  ok = (iDUT.en_steer === 1'b0);
+  for (integer k = 0; ok && k < n; k++) begin
+    cycles(1);
+    ok = (iDUT.en_steer === 1'b0);
+  end
+  check(ok,msg);
+endtask
+
+// Test 16 checks the 1/4 entry and 15/16 exit limits and timer restart.
+// The same middle imbalance blocks entry but is allowed after enabling.
+task automatic test_steer_balance();
+  bit ok;
+  Initialize();
+  // The difference is half the total load (512 of 1024), between the 1/4
+  // entry and 15/16 exit limits. There is enough total load to detect a rider.
+  ld_cell_lft = 12'h300; ld_cell_rght = 12'h100;
+  wait_adc(ok); if (!ok) return;
+  check(iDUT.rider_off === 1'b0,"uneven load still counts as an occupied platform");
+  check_steering_stays_off(steer_qual_cycles,
+                         "1/4 entry limit blocks steering for a full interval",ok);
+  if (!ok) return;
+
+  // Update one channel so the ADC readback marks when the load becomes
+  // balanced. Check each cycle before the expected enable edge so an early
+  // or brief assertion cannot pass the test.
+  ld_cell_rght = 12'h200;
+  wait_adc(ok); if (!ok) return;
+  check_steering_stays_off(steer_qual_cycles-1,
+                         "steering stays off until the balanced interval completes",ok);
+  if (!ok) return;
+  cycles(1);
+  check(iDUT.en_steer === 1'b1,"steering enables after a full balanced interval");
+  if (iDUT.en_steer !== 1'b1) return;
+
+  // Reapply the original imbalance after enabling to check the exit limit
+  // separately from the tighter entry limit.
+  ld_cell_rght = 12'h100;
+  wait_adc(ok); if (!ok) return;
+  cycles(2);
+  check(iDUT.en_steer === 1'b1,"the same imbalance is allowed after steering enables");
+
+  // With all weight on one cell, the imbalance exceeds 15/16 while the rider
+  // is still detected. This isolates the imbalance from the rider-off path.
+  ld_cell_rght = 0;
+  wait_adc(ok); if (!ok) return;
+  cycles(2);
+  check(iDUT.rider_off === 1'b0,"one-sided load is still detected as a rider");
+  check(iDUT.en_steer === 1'b0,"15/16 exit limit disables steering");
+  if (iDUT.en_steer !== 1'b0) return;
+
+  // Restoring balance should start a new full interval before re-enabling.
+  ld_cell_rght = 12'h200;
+  wait_adc(ok); if (!ok) return;
+  check_steering_stays_off(steer_qual_cycles-1,
+                         "extreme imbalance restarts the qualification timer",ok);
+  if (!ok) return;
+  cycles(1);
+  check(iDUT.en_steer === 1'b1,"steering re-enables after balance is restored");
 endtask
 
 task automatic test_low_battery();
@@ -399,6 +497,8 @@ task automatic run_case(input integer id, input string name);
     12: test_overspeed();
     13: test_overcurrent(0);
     14: test_overcurrent(1);
+    15: test_cancel_stop();
+    16: test_steer_balance();
   endcase
   if (test_errors != 0) begin failures++; $display("TEST %0d FAIL (%0d checks)",id,test_errors); end
   else if (test_skips != 0) begin skips++; $display("TEST %0d INCONCLUSIVE",id); end
@@ -414,7 +514,8 @@ initial begin : main_test
   if ($value$plusargs("STEER_CENTER=%h",steer_center)) begin end
   if ($value$plusargs("THETA_TOL=%d",theta_tol)) begin end
   if ($value$plusargs("STEER_MIN=%d",steer_min)) begin end
-  if (selected < 0 || selected > 14 || rider_load < 0 || rider_load > 4095 ||
+  if ($value$plusargs("STEER_QUAL_CYCLES=%d",steer_qual_cycles)) begin end
+  if (selected < 0 || selected > 16 || steer_qual_cycles < 2 || rider_load < 0 || rider_load > 4095 ||
       steer_center < 0 || steer_center > 4095 || theta_tol < 0 || steer_min < 1) begin
     $display("FAIL: invalid test configuration"); $stop; disable main_test;
   end
@@ -433,6 +534,8 @@ initial begin : main_test
     run_case(12,"Overspeed");
     run_case(13,"Left overcurrent");
     run_case(14,"Right overcurrent");
+    run_case(15,"Cancel pending stop with G");
+    run_case(16,"Steering balance limits and timer restart");
     $display("\nSUMMARY: RUN=%0d PASS=%0d FAIL=%0d INCONCLUSIVE=%0d",run_count,passed,failures,skips);
     if (failures==0 && skips==0 && run_count>0) $display("ALL SELECTED TESTS PASSED");
     else $display("TEST SUITE NOT FULLY PASSED");
