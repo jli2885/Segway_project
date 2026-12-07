@@ -1,0 +1,247 @@
+`timescale 1ns/1ps
+module Segway_vehicle_tb();
+
+// Wires between the Segway and the test models.
+wire SS_n,SCLK,MOSI,MISO,INT;             // Inertial sensor link.
+wire A2D_SS_n,A2D_SCLK,A2D_MOSI,A2D_MISO;  // ADC link.
+wire RX_TX;                             // UART TX to Segway RX.
+wire PWM1_rght, PWM2_rght, PWM1_lft, PWM2_lft;
+wire piezo,piezo_n;
+wire cmd_sent;                          // UART sender is done.
+wire rst_n;                             // Synced reset for UART TX.
+
+// Inputs set by the testbench.
+reg clk, RST_n;
+reg [7:0] cmd;                           // UART command byte.
+reg send_cmd;                            // Pulse to start UART TX.
+reg signed [15:0] rider_lean;
+reg [11:0] ld_cell_lft, ld_cell_rght,steerPot,batt;  // ADC model inputs.
+reg OVR_I_lft, OVR_I_rght;
+
+
+
+// Use the motor PWM to model motion and send back inertial sensor data.
+SegwayModel iPHYS(.clk(clk),.RST_n(RST_n),.SS_n(SS_n),.SCLK(SCLK),
+                  .MISO(MISO),.MOSI(MOSI),.INT(INT),.PWM1_lft(PWM1_lft),
+				  .PWM2_lft(PWM2_lft),.PWM1_rght(PWM1_rght),
+				  .PWM2_rght(PWM2_rght),.rider_lean(rider_lean));
+
+// Send the load, steering knob, and battery values over the ADC link.
+ADC128S_FC iA2D(.clk(clk),.rst_n(RST_n),.SS_n(A2D_SS_n),.SCLK(A2D_SCLK),
+             .MISO(A2D_MISO),.MOSI(A2D_MOSI),.ld_cell_lft(ld_cell_lft),.ld_cell_rght(ld_cell_rght),
+			 .steerPot(steerPot),.batt(batt));
+
+// Segway design under test (DUT).
+Segway iDUT(.clk(clk),.RST_n(RST_n),.INERT_SS_n(SS_n),.INERT_MOSI(MOSI),
+            .INERT_SCLK(SCLK),.INERT_MISO(MISO),.INERT_INT(INT),.A2D_SS_n(A2D_SS_n),
+			.A2D_MOSI(A2D_MOSI),.A2D_SCLK(A2D_SCLK),.A2D_MISO(A2D_MISO),
+			.PWM1_lft(PWM1_lft),.PWM2_lft(PWM2_lft),.PWM1_rght(PWM1_rght),
+			.PWM2_rght(PWM2_rght),.OVR_I_lft(OVR_I_lft),.OVR_I_rght(OVR_I_rght),
+			.piezo_n(piezo_n),.piezo(piezo),.RX(RX_TX));
+
+// Send commands like the BLE module does.
+UART_tx iTX(.clk(clk),.rst_n(rst_n),.TX(RX_TX),.trmt(send_cmd),.tx_data(cmd),.tx_done(cmd_sent));
+
+// Release the UART sender from reset on a clock edge.
+rst_synch iRST(.clk(clk),.RST_n(RST_n),.rst_n(rst_n));
+
+// UART and ADC timeouts are in clock cycles.
+localparam int UART_TIMEOUT = 60_000;
+localparam int ADC_TIMEOUT = 1_000_000;
+// One PWM period is 2,048 clock cycles.
+localparam int PWM_PERIOD = 2_048;
+localparam logic [7:0] GO = 8'h47, STOP = 8'h53;
+
+// Stop and report the time if a check fails or has an unknown value.
+task automatic check(input logic condition, input string message);
+  if (condition !== 1'b1) $fatal(1, "%0t: %s", $time, message);
+endtask
+
+// Send one byte. Check that TX starts, then wait for it to finish.
+task automatic send_command(input logic [7:0] value);
+  @(negedge clk);
+  cmd = value;
+  send_cmd = 1'b1;
+  @(negedge clk);
+  send_cmd = 1'b0;
+  check(cmd_sent === 1'b0, "Command transmitter did not start");
+  // Use a timeout so a stuck sender fails the test.
+  for (int cycle = 0; cycle < UART_TIMEOUT; cycle++) begin
+    @(negedge clk);
+    if (cmd_sent === 1'b1) return;
+  end
+  $fatal(1, "Command transmitter timed out on %02h", value);
+endtask
+
+// Set the load inputs. Wait for the DUT to read both loads and the knob.
+task automatic apply_loads(input logic [11:0] left, right);
+  ld_cell_lft = left;
+  ld_cell_rght = right;
+  for (int cycle = 0; cycle < ADC_TIMEOUT; cycle++) begin
+    @(negedge clk);
+    if ({iDUT.lft_ld, iDUT.rght_ld, iDUT.steer_pot} ===
+        {left, right, steerPot}) return;
+  end
+  $fatal(1, "ADC timed out waiting for loads %03h/%03h and steer pot %03h",
+         left, right, steerPot);
+endtask
+
+// PWM can still toggle at zero drive. Subtract reverse from forward on-time.
+task automatic measure_drive(output int left_net, right_net);
+  left_net = 0;
+  right_net = 0;
+  // Give the new drive command one PWM period to take effect.
+  repeat (PWM_PERIOD) @(negedge clk);
+  // Count high samples on each output over two full PWM periods.
+  repeat (2 * PWM_PERIOD) begin
+    @(negedge clk);
+    check(!$isunknown({PWM1_lft, PWM2_lft, PWM1_rght, PWM2_rght}),
+          "Unknown PWM output");
+    left_net += int'(PWM1_lft) - int'(PWM2_lft);
+    right_net += int'(PWM1_rght) - int'(PWM2_rght);
+  end
+endtask
+
+// Check the drive difference between the two wheels.
+task automatic expect_turn(input bit turning, input string step_name);
+  int left_net, right_net;
+  measure_drive(left_net, right_net);
+  // The knob is set high, so a turn should give more drive on the left.
+  check(turning ? (left_net > right_net) : (left_net == right_net),
+        $sformatf("%s: PWM net drive left=%0d right=%0d",
+                  step_name, left_net, right_net));
+endtask
+
+// Test startup, a stop that waits for the rider, and canceling that stop.
+task automatic test_power_lifecycle();
+  int left_net, right_net;
+  // Send an invalid command before sending G.
+  send_command(8'hA6);
+  check(iDUT.pwr_up === 1'b0, "An unrecognized command must leave the vehicle off");
+
+  send_command(GO);
+  check(iDUT.pwr_up === 1'b1, "G must power up an empty vehicle");
+  // Add a rider before sending S. The rider must step off to finish the stop.
+  apply_loads(12'h300, 12'h100);
+  repeat (2) @(negedge clk);
+  check(iDUT.rider_off === 1'b0, "Rider must be detected before requesting shutdown");
+  send_command(STOP);
+  check(iDUT.pwr_up === 1'b1, "An occupied vehicle must defer shutdown");
+  apply_loads(0, 0);
+  repeat (2) @(negedge clk);
+  check({iDUT.rider_off, iDUT.pwr_up} === 2'b10,
+        "A pending stop must shut down the vehicle when the rider steps off");
+  measure_drive(left_net, right_net);
+  check(left_net == 0 && right_net == 0, "Shutdown must remove net motor drive");
+
+  // Repeat the stop, but send G before the rider steps off.
+  apply_loads(12'h300, 12'h100);
+  repeat (2) @(negedge clk);
+  check(iDUT.rider_off === 1'b0, "Rider must be present for the cancellation test");
+  send_command(GO);
+  check(iDUT.pwr_up === 1'b1, "G must restore power");
+  send_command(STOP);
+  check(iDUT.pwr_up === 1'b1, "The second stop must also wait");
+  send_command(GO);
+  apply_loads(0, 0);
+  repeat (2) @(negedge clk);
+  check({iDUT.rider_off, iDUT.pwr_up} === 2'b11,
+        "G must cancel the pending stop before the rider steps off");
+  // A new S can now stop the empty vehicle right away.
+  send_command(STOP);
+  check(iDUT.pwr_up === 1'b0, "A new stop must shut down the empty vehicle");
+  $display("PASS vehicle startup and rider-aware shutdown");
+endtask
+
+// Check steering stays off during the wait, then check the expected state.
+task automatic wait_for_steering(input int clocks, input bit expected);
+  repeat (clocks) begin
+    check(iDUT.en_steer === 1'b0, "Steering enabled before the required wait");
+    @(negedge clk);
+  end
+  check(iDUT.en_steer === expected, "Incorrect steering state at the end of the wait");
+endtask
+
+// Check when the rider can steer and what the motor outputs do.
+task automatic test_steering_interlock();
+  int qualify_clocks;
+  // Match the steering wait to the DUT's simulation mode.
+  qualify_clocks = iDUT.fast_sim ? 32_768 : 67_108_864;
+
+  send_command(GO);
+  check(iDUT.pwr_up === 1'b1, "Vehicle must be powered for the steering scenario");
+  // Keep the knob turned so a change in steering shows up in the PWM.
+  steerPot = 12'hE00;
+  apply_loads(0, 0);
+  expect_turn(0, "An empty platform must ignore the steering knob");
+
+  // Keep the left load at 620. A right load of 371 blocks steering.
+  // A right load of 372 meets the 1/4 limit and starts the wait.
+  apply_loads(12'd620, 12'd371);
+  wait_for_steering(qualify_clocks, 0);
+  check(iDUT.rider_off === 1'b0, "An uneven rider must still be detected");
+  expect_turn(0, "An uneven rider must not be able to start steering");
+
+  apply_loads(12'd620, 12'd372);
+  wait_for_steering(qualify_clocks, 1);
+  expect_turn(1, "A balanced rider must be able to steer after the full delay");
+
+  // While steering, right load 20 is at the 15/16 limit.
+  // At 19, steering turns off while the rider is still on.
+  apply_loads(12'd620, 12'd20);
+  expect_turn(1, "The vehicle must retain steering at the exit threshold");
+  apply_loads(12'd620, 12'd19);
+  repeat (2) @(negedge clk);
+  check({iDUT.rider_off, iDUT.en_steer} === 2'b00,
+        "Severe imbalance must block steering while still detecting the rider");
+  expect_turn(0, "Severe imbalance must remove the wheel drive difference");
+
+  // Bring the rider back into balance and check the full wait again.
+  apply_loads(12'd620, 12'd372);
+  wait_for_steering(qualify_clocks, 1);
+  expect_turn(1, "Steering must return after a new full interval");
+
+  // Stepping off turns steering off. Power stays on until S is sent.
+  apply_loads(0, 0);
+  repeat (2) @(negedge clk);
+  check({iDUT.rider_off, iDUT.en_steer, iDUT.pwr_up} === 3'b101,
+        "Stepping off without a stop request must disable steering and retain power");
+  expect_turn(0, "Stepping off must remove the wheel drive difference");
+  send_command(STOP);
+  check(iDUT.pwr_up === 1'b0, "The empty vehicle must accept the final stop");
+  $display("PASS vehicle steering interlock (%0d-clock qualification)", qualify_clocks);
+endtask
+
+// Start with an empty platform, a centered knob, and no faults.
+initial begin
+  clk = 0;
+  RST_n = 0;
+  cmd = 0;
+  send_cmd = 0;
+  rider_lean = 0;
+  ld_cell_lft = 0;
+  ld_cell_rght = 0;
+  steerPot = 12'h7FF;
+  batt = 12'hC00;
+  OVR_I_lft = 0;
+  OVR_I_rght = 0;
+
+  // Hold reset, then release it just after a rising edge.
+  repeat (8) @(posedge clk);
+  #1 RST_n = 1;
+  repeat (4) @(negedge clk);
+  check(rst_n === 1'b1 && iDUT.rst_n === 1'b1, "Reset did not release");
+  check({iDUT.pwr_up, iDUT.rider_off, iDUT.en_steer} === 3'b010,
+        "The vehicle must start off with an empty platform and steering disabled");
+
+  // Run the startup and stop test first, then test steering.
+  test_power_lifecycle();
+  test_steering_interlock();
+  $display("PASS vehicle startup, shutdown, and steering interlock");
+  $finish;
+end
+
+// Toggle every 10 ns for a 50 MHz clock.
+always #10 clk = ~clk;
+
+endmodule
