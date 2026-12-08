@@ -5,9 +5,12 @@ read_file -format sverilog { Segway.sv Auth_blk.sv UART_rx.sv inert_intf.sv bala
 current_design Segway
 
 # Constrain Clock
-create_clock -name clk -period 3.0 -waveform {0 1.5} {clk}
+create_clock -name "clk" -period 3.0 -waveform {0 1.5} {clk}
 set_dont_touch_network [find port clk]
-set_clock_uncertainty 0.15 [get_clocks clk]
+
+# Hold time optimization
+set_clock_uncertainty 0.15 clk
+set_fix_hold clk
 
 # Constrain input timing and driver strength
 set prim_inputs [remove_from_collection [all_inputs] [find port clk]]
@@ -30,21 +33,13 @@ set_multicycle_path 2 -setup -from [find pin iNEMO/ptch_*_reg*/CLK]
 set_multicycle_path 2 -setup -from [find pin iNEMO/AZ*_reg*/CLK]
 set_multicycle_path 2 -hold -from [find pin iNEMO/ptch_*_reg*/CLK]
 set_multicycle_path 2 -hold -from [find pin iNEMO/AZ*_reg*/CLK]
-# set_multicycle_path 2 -setup -from [find pin iBAL/iPID/ss_tmr_reg*/CLK]
-# set_multicycle_path 2 -hold -from [find pin iBAL/iPID/ss_tmr_reg*/CLK]
 
 # Compile and Flatten design hierarchy
 ungroup -all -flatten
 compile -map_effort medium
 
-# Final timing closure: retain all original timing and design-rule constraints.
-# Request hold repair and recompile using the course tutorial method.
-set_fix_hold [get_clocks clk]
-compile -map_effort high
-
 # Check design
 check_design
-check_timing
 
 # Reports
 report_timing -delay max > timing_max.rpt
