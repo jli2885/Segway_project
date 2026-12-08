@@ -3,8 +3,6 @@ read_file -format sverilog { Segway.sv Auth_blk.sv UART_rx.sv inert_intf.sv bala
 
 # Set current design
 current_design Segway
-# link
-# check_design
 
 # Constrain Clock
 create_clock -name clk -period 3.0 -waveform {0 1.5} {clk}
@@ -53,8 +51,6 @@ report_timing -delay max > timing_max.rpt
 report_timing -delay min > timing_min.rpt
 report_area > area.rpt
 report_constraint -all_violators > constraints.rpt
-report_units > units.rpt
-
 
 # Write gate-level netlist
 write -format verilog -hierarchy -output Segway.vg
