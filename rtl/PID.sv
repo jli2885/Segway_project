@@ -28,10 +28,6 @@ module PID#(
     logic signed [17:0] integrator;
     logic signed [17:0] ptch_err_sat18;
     logic signed [17:0] SUM;
-    // Carry-select implementation of the original 18-bit sum.
-    logic [9:0] sum_low;
-    logic [8:0] sum_high_0;
-    logic [8:0] sum_high_1;
     logic signed [17:0] pre_integrator;
     logic ov;
     logic signed [17:0] mux1;
@@ -46,12 +42,7 @@ module PID#(
     assign P_term = ptch_err_sat*P_COEFF;
 
     assign ptch_err_sat18 = {{8{ptch_err_sat[9]}},ptch_err_sat};
-    // Compute the upper half for both possible lower-half carry values.
-    assign sum_low = {1'b0, ptch_err_sat18[8:0]}
-                   + {1'b0, integrator[8:0]};
-    assign sum_high_0 = ptch_err_sat18[17:9] + integrator[17:9];
-    assign sum_high_1 = ptch_err_sat18[17:9] + integrator[17:9] + 9'd1;
-    assign SUM = {sum_low[9] ? sum_high_1 : sum_high_0, sum_low[8:0]};
+    assign SUM = ptch_err_sat18+integrator;
     assign ov = (ptch_err_sat18[17]&integrator[17]&~SUM[17])|(~ptch_err_sat18[17]&~integrator[17]&SUM[17]);
 
     assign mux1 = ((~ov)&vld) ? SUM : integrator;
