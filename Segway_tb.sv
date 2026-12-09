@@ -1,37 +1,42 @@
 `timescale 1ns/1ps
-module Segway_vehicle_tb();
-
-// Wires between the Segway and the test models.
-wire SS_n,SCLK,MOSI,MISO,INT;             // Inertial sensor link.
-wire A2D_SS_n,A2D_SCLK,A2D_MOSI,A2D_MISO;  // ADC link.
-wire RX_TX;                             // UART TX to Segway RX.
+module Segway_tb();
+			
+//// Interconnects to DUT/support defined as type wire /////
+wire SS_n,SCLK,MOSI,MISO,INT;				// to inertial sensor
+wire A2D_SS_n,A2D_SCLK,A2D_MOSI,A2D_MISO;	// to A2D converter
+wire RX_TX;
 wire PWM1_rght, PWM2_rght, PWM1_lft, PWM2_lft;
 wire piezo,piezo_n;
-wire cmd_sent;                          // UART sender is done.
-wire rst_n;                             // Synced reset for UART TX.
+wire cmd_sent;
+wire rst_n;					// synchronized global reset
 
-// Inputs set by the testbench.
+////// Stimulus is declared as type reg ///////
 reg clk, RST_n;
-reg [7:0] cmd;                           // UART command byte.
-reg send_cmd;                            // Pulse to start UART TX.
+reg [7:0] cmd;				// command host is sending to DUT
+reg send_cmd;				// asserted to initiate sending of command
 reg signed [15:0] rider_lean;
-reg [11:0] ld_cell_lft, ld_cell_rght,steerPot,batt;  // ADC model inputs.
+reg [11:0] ld_cell_lft, ld_cell_rght,steerPot,batt;	// A2D values
 reg OVR_I_lft, OVR_I_rght;
 
-localparam fast_sim = 1;
+///// Internal registers for testing purposes??? /////////
 
-// Use the motor PWM to model motion and send back inertial sensor data.
+
+////////////////////////////////////////////////////////////////
+// Instantiate Physical Model of Segway with Inertial sensor //
+//////////////////////////////////////////////////////////////	
 SegwayModel iPHYS(.clk(clk),.RST_n(RST_n),.SS_n(SS_n),.SCLK(SCLK),
                   .MISO(MISO),.MOSI(MOSI),.INT(INT),.PWM1_lft(PWM1_lft),
 				  .PWM2_lft(PWM2_lft),.PWM1_rght(PWM1_rght),
-				  .PWM2_rght(PWM2_rght),.rider_lean(rider_lean));
+				  .PWM2_rght(PWM2_rght),.rider_lean(rider_lean));				  
 
-// Send the load, steering knob, and battery values over the ADC link.
+/////////////////////////////////////////////////////////
+// Instantiate Model of A2D for load cell and battery //
+///////////////////////////////////////////////////////
 ADC128S_FC iA2D(.clk(clk),.rst_n(RST_n),.SS_n(A2D_SS_n),.SCLK(A2D_SCLK),
              .MISO(A2D_MISO),.MOSI(A2D_MOSI),.ld_cell_lft(ld_cell_lft),.ld_cell_rght(ld_cell_rght),
-			 .steerPot(steerPot),.batt(batt));
-
-// Segway design under test (DUT).
+			 .steerPot(steerPot),.batt(batt));			
+	 
+////// Instantiate DUT ////////
 Segway iDUT(.clk(clk),.RST_n(RST_n),.INERT_SS_n(SS_n),.INERT_MOSI(MOSI),
             .INERT_SCLK(SCLK),.INERT_MISO(MISO),.INERT_INT(INT),.A2D_SS_n(A2D_SS_n),
 			.A2D_MOSI(A2D_MOSI),.A2D_SCLK(A2D_SCLK),.A2D_MISO(A2D_MISO),
@@ -39,18 +44,29 @@ Segway iDUT(.clk(clk),.RST_n(RST_n),.INERT_SS_n(SS_n),.INERT_MOSI(MOSI),
 			.PWM2_rght(PWM2_rght),.OVR_I_lft(OVR_I_lft),.OVR_I_rght(OVR_I_rght),
 			.piezo_n(piezo_n),.piezo(piezo),.RX(RX_TX));
 
-// Send commands like the BLE module does.
+//// Instantiate UART_tx (mimics command from BLE module) //////
 UART_tx iTX(.clk(clk),.rst_n(rst_n),.TX(RX_TX),.trmt(send_cmd),.tx_data(cmd),.tx_done(cmd_sent));
 
-// Release the UART sender from reset on a clock edge.
+/////////////////////////////////////
+// Instantiate reset synchronizer //
+///////////////////////////////////
 rst_synch iRST(.clk(clk),.RST_n(RST_n),.rst_n(rst_n));
 
+localparam fast_sim = 1;
 // UART and ADC timeouts are in clock cycles.
 localparam int UART_TIMEOUT = 60_000;
 localparam int ADC_TIMEOUT = 1_000_000;
 // One PWM period is 2,048 clock cycles.
 localparam int PWM_PERIOD = 2_048;
 localparam logic [7:0] GO = 8'h47, STOP = 8'h53;
+
+// Provisional stimulus and acceptance limits; tune against project spec/model.
+localparam int MIN_PEAK = 1024;
+localparam int THETA_TOL = 512;
+localparam int RESIDUAL_PCT = 10;
+
+localparam int STEP_CYCLES = 1000000;
+localparam int TAIL_CYCLES = 100000;
 
 // Stop and report the time if a check fails or has an unknown value.
 task automatic check(input logic condition, input string message);
@@ -389,6 +405,116 @@ task automatic test_combined_motion();
   $display("PASS combined balancing and steering");
 endtask
 
+task automatic Initialize();
+  clk = 0;
+  RST_n = 0;
+  // Initialize UART inputs without requesting transmission.
+  cmd = 0;
+  send_cmd = 0;
+  // Start with no rider-lean
+  rider_lean = 0;
+  // set rider balance
+  ld_cell_lft = 12'h800;
+  ld_cell_rght = 12'h800;
+  // straight
+  steerPot = 12'h800;
+  // set battary enough energy
+  batt = 12'hC00;
+
+  OVR_I_lft = 0;
+  OVR_I_rght = 0;
+  // keep the 10 clk to rst
+  repeat (10) @(negedge clk);
+  RST_n = 1;
+  // give 10 clk for sys to initialize
+  repeat (10) @(negedge clk);
+endtask
+
+// Return the absolute platform tilt from the Segway model.
+function automatic int theta_abs();
+  // use integer to avoid out of range
+  int value;
+  // get tilt of the platform from the Segway Model
+  value = $signed(iPHYS.theta_platform);
+  // abs
+  return (value < 0) ? -value : value;
+endfunction
+
+task automatic CheckStep(
+    input logic signed [15:0] lean,
+    input string phase
+);
+    // abs most tilt of the platform dur test
+    int peak;
+    // abs most tilt at end of test
+    int tail_peak;
+    // current magnitude of the platform tilt
+    int magnitude;
+    // compare different %
+    real residual_ratio;
+
+    peak = 0;
+    tail_peak = 0;
+
+    // set lean
+    @(negedge clk);
+    rider_lean = lean;
+
+    // start recording the platform tilt
+    for (int i = 0; i < STEP_CYCLES; i++) begin
+
+        // wait negative edge of the clock
+        @(negedge clk);
+
+        // Check for unknown values
+        if ($isunknown(iPHYS.theta_platform))
+            $fatal(1, "%s: theta_platform contains X/Z", phase);
+        if (iDUT.pwr_up !== 1'b1)
+            $fatal(1, "Segway lost power during step response");
+
+        magnitude = theta_abs();
+
+        // Record maximum deviation
+        if (magnitude > peak)
+            peak = magnitude;
+
+        // Record deviation during the settling window
+        if (i >= STEP_CYCLES - TAIL_CYCLES) begin
+            if (magnitude > tail_peak)
+                tail_peak = magnitude;
+        end
+
+    end
+
+    // Verify that the step caused a disturbance
+    if (peak < MIN_PEAK)
+        $fatal(1, "%s: expected disturbance not observed",phase);
+
+    // cal remain influence
+    residual_ratio = 100.0 * tail_peak / peak;
+    // Display the results of the step response test
+    $display("----------------------------------------");
+    $display("Phase: %s", phase);
+    $display("Peak: %0d", peak);
+    $display("Tail peak: %0d", tail_peak);
+    $display("Final theta: %0d", $signed(iPHYS.theta_platform));
+    $display("Residual ratio: %0.2f%%", residual_ratio);
+    // eliminate how much peak
+    $display("Convergence: %0.2f%%", 100.0 - residual_ratio);
+
+    // Check absolute settling error (is closest to zero)
+    if (tail_peak > THETA_TOL)
+      $fatal(1, "%s: absolute settling error too large",phase);
+
+    // Check relative settling error - reduce how much
+    if (tail_peak * 100 > peak * RESIDUAL_PCT)
+      $fatal(1, "%s: insufficient convergence",phase);
+
+    $display("PASS: %s", phase);
+    $display("----------------------------------------");
+
+endtask
+
 // Start with an empty platform, a centered knob, and no faults.
 initial begin
   clk = 0;
@@ -425,6 +551,21 @@ initial begin
     if (selected == 0 || selected == 3) test_motor_safety();
   end
   $display("PASS selected vehicle tests");
+
+  // step response test
+  Initialize();
+  send_command(8'h47);
+  repeat (350000) @(negedge clk);
+  if(iDUT.pwr_up !== 1'b1)
+    $fatal(1, "Segway did not power up");
+  // check if vaild value from theta and check if platform in steady place
+  if ($isunknown(iPHYS.theta_platform) || theta_abs() > THETA_TOL)
+    $fatal(1, "Platform not level before step");
+  // test maximum lean
+  CheckStep(16'sh0FFF, "Apply lean");
+  // test when lean back to zero
+  CheckStep(16'sh0000, "Remove lean");
+  $display("PASS: step response test");
 
   //test low batt and too fast
   //rst
@@ -469,7 +610,7 @@ initial begin
   send_command(8'h47);
 
   repeat(fast_sim ? 600000 : 1350000000)@(negedge clk);
-
+  safety_monitor_ready = 0;
   rider_lean = 16'sh1FFF;
 
   force iDUT.iBAL.PID_cntrl = 12'sd2000;
@@ -483,6 +624,9 @@ initial begin
     $display("PASS: too fast piezo");
 
   release iDUT.iBAL.PID_cntrl;
+  safety_monitor_ready = 1;
+
+
   $finish;
 end
 
