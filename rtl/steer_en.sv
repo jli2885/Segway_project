@@ -13,9 +13,10 @@ module steer_en #(
     localparam logic [12:0] MIN_RIDER_WT = 13'h0200;
     localparam logic [12:0] WT_HYSTERESIS = 13'h0040;
 
-    logic [12:0] sum, sum_1_4, sum_15_16;
+    logic [12:0] sum, sum_1_4;
     logic [11:0] abs_diff;
-    logic [16:0] sum_times15;
+    logic [11:0] load_hi, load_lo;
+    logic left_ge_right;
     logic sum_gt_min, sum_lt_min;
     logic diff_gt_1_4, diff_gt_15_16;
     logic [25:0] tmr;
@@ -23,20 +24,23 @@ module steer_en #(
 
     // Preserve the carry when adding two 12-bit loads.
     assign sum = {1'b0, lft_ld} + {1'b0, rght_ld};
-    assign abs_diff = (lft_ld >= rght_ld) ?
-                      (lft_ld - rght_ld) : (rght_ld - lft_ld);
+    // Resource sharing: select operands before the single subtractor.
+    assign left_ge_right = (lft_ld >= rght_ld);
+    assign load_hi = left_ge_right ? lft_ld : rght_ld;
+    assign load_lo = left_ge_right ? rght_ld : lft_ld;
+    assign abs_diff = load_hi - load_lo;
 
     // Separate on/off thresholds reject small weight changes.
     assign sum_gt_min = (sum > (MIN_RIDER_WT + WT_HYSTERESIS));
     assign sum_lt_min = (sum < (MIN_RIDER_WT - WT_HYSTERESIS));
 
-    // Integer scaling gives floor(sum/4) and floor(15*sum/16).
+    // Integer scaling gives floor(sum/4).
     assign sum_1_4 = {2'b00, sum[12:2]};
-    // Compute 15*sum as 16*sum - sum using 17 bits to avoid overflow.
-    assign sum_times15 = {sum, 4'b0000} - {4'b0000, sum};
-    assign sum_15_16 = sum_times15[16:4];
     assign diff_gt_1_4 = ({1'b0, abs_diff} > sum_1_4);
-    assign diff_gt_15_16 = ({1'b0, abs_diff} > sum_15_16);
+    // abs_diff = sum - 2*load_lo; abs_diff > floor(15*sum/16)
+    // is exactly equivalent to sum > 32*load_lo. Zero extension
+    // preserves the full unsigned range of the shifted operand.
+    assign diff_gt_15_16 = ({4'b0000, sum} > {load_lo, 5'b00000});
 
 
     always_ff @(posedge clk or negedge rst_n) begin

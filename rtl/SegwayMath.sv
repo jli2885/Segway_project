@@ -15,19 +15,19 @@ module SegwayMath (
     localparam logic signed [6:0]  LOW_TORQUE_BAND = 7'h2A;
     localparam logic signed [3:0]  GAIN_MULT = 4'h4;
 
-    logic signed [16:0] mult_hi;
-    logic signed [16:0] mult_lo;
-    logic signed [16:0] mult_hi_pipe;
-    logic signed [16:0] mult_lo_pipe;
-    logic signed [16:0] mult_sum;
+    logic signed [15:0] mult_hi;
+    logic signed [15:0] mult_lo;
+    logic signed [15:0] mult_hi_pipe;
+    logic signed [11:0] mult_lo_pipe;
+    logic signed [15:0] mult_sum;
     logic signed [11:0] PID_ss;
 
     logic        [11:0] steer_pot_sat;
-    logic signed [12:0] steer_centered;
-    logic signed [14:0] steer_mult3;
-    logic signed [12:0] steer_scaled;
+    logic signed [11:0] steer_centered;
+    logic signed [13:0] steer_mult3;
+    logic signed [9:0] steer_scaled;
     logic signed [12:0] PID_ss_ext;
-    logic signed [12:0] steer_partial_pipe;
+    logic signed [9:0] steer_partial_pipe;
     logic en_steer_partial_pipe;
     logic signed [12:0] steer_active;
 
@@ -57,8 +57,8 @@ module SegwayMath (
             steer_pot_sat = steer_pot;
     end
     // steering value
-    assign steer_centered = $signed({1'b0, steer_pot_sat}) - $signed(13'h07FF);
-    assign steer_mult3 = $signed({{2{steer_centered[12]}}, steer_centered}) * 15'sd3;
+    assign steer_centered = $signed({1'b0, steer_pot_sat}) - 13'sd2047;
+    assign steer_mult3 = $signed(steer_centered) * 14'sd3;
     assign steer_scaled = steer_mult3 >>> 4;
 
 
@@ -66,31 +66,31 @@ module SegwayMath (
     // Delay steering and its enable by the same cycle.
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
-            mult_hi_pipe <= 17'sd0;
-            mult_lo_pipe <= 17'sd0;
-            steer_partial_pipe <= 13'sd0;
+            mult_hi_pipe <= 16'sd0;
+            mult_lo_pipe <= 12'sd0;
+            steer_partial_pipe <= 10'sd0;
             en_steer_partial_pipe <= 1'b0;
         end else if (!pwr_up) begin
-            mult_hi_pipe <= 17'sd0;
-            mult_lo_pipe <= 17'sd0;
-            steer_partial_pipe <= 13'sd0;
+            mult_hi_pipe <= 16'sd0;
+            mult_lo_pipe <= 12'sd0;
+            steer_partial_pipe <= 10'sd0;
             en_steer_partial_pipe <= 1'b0;
         end else begin
             mult_hi_pipe <= mult_hi;
-            mult_lo_pipe <= mult_lo;
+            mult_lo_pipe <= mult_lo >>> 4;
             steer_partial_pipe <= steer_scaled;
             en_steer_partial_pipe <= en_steer;
         end
     end
 
     // (PID_cntrl * ss_tmr) >>> 8.
-    assign mult_sum = mult_hi_pipe + (mult_lo_pipe >>> 4);
+    assign mult_sum = mult_hi_pipe + mult_lo_pipe;
     assign PID_ss = mult_sum >>> 4;
 
     // Merge partial-product addition and torque calculation into one stage.
     // Steering and PID still originate from the same pipeline edge.
     assign PID_ss_ext = {PID_ss[11], PID_ss};
-    assign steer_active = en_steer_partial_pipe ? steer_partial_pipe : 13'sd0;
+    assign steer_active = en_steer_partial_pipe ? $signed({{3{steer_partial_pipe[9]}}, steer_partial_pipe}) : 13'sd0;
     assign lft_torque = PID_ss_ext + steer_active;
     assign rght_torque = PID_ss_ext - steer_active;
 
