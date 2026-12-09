@@ -32,20 +32,17 @@ module steer_en_SM(clk, rst_n, tmr_full, sum_gt_min, sum_lt_min,
           next_state = WAIT_BALANCE;
       end
 
-      WAIT_BALANCE: begin
-        // Require balance for the full interval before enabling steering.
+      WAIT_BALANCE, STEER_ENABLED: begin
+        // Common low-weight transition has priority in both states.
         if (sum_lt_min)
           next_state = IDLE;
-        else if (!diff_gt_1_4 && tmr_full)
-          next_state = STEER_ENABLED;
-      end
-
-      STEER_ENABLED: begin
-        // Low weight takes priority over the imbalance condition.
-        if (sum_lt_min)
-          next_state = IDLE;
-        else if (diff_gt_15_16)
-          next_state = WAIT_BALANCE;
+        else if (state == WAIT_BALANCE) begin
+          if (!diff_gt_1_4 && tmr_full)
+            next_state = STEER_ENABLED;
+        end else begin
+          if (diff_gt_15_16)
+            next_state = WAIT_BALANCE;
+        end
       end
 
       default: next_state = IDLE;
