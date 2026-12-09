@@ -51,7 +51,7 @@ module PWM11 (
     // PWM2 control
     // Use 12-bit comparison to prevent overflow
     assign set_pwm2 = ({1'b0, cnt} >= pwm2_start);
-    assign rst_pwm2 = ~|cnt;
+    assign rst_pwm2 = &cnt;
 
     always_ff @(posedge clk, negedge rst_n) begin
         if (!rst_n)
