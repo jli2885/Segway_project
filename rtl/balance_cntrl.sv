@@ -21,7 +21,6 @@ logic [7:0] ss_tmr_pipe;
 logic [11:0] steer_pot_pipe;
 logic en_steer_pipe;
 
-// Match the extra cycle introduced by the P2 PID pipeline.
 logic [7:0] ss_tmr_align;
 logic [11:0] steer_pot_align;
 logic en_steer_align;
@@ -43,7 +42,7 @@ PID #(.fast_sim(fast_sim)) iPID (
     .ss_tmr(ss_tmr)
 );
 
-// P2: align sideband signals with the pipelined PID output.
+// Align sideband signals with the pipelined PID output.
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         ss_tmr_align    <= 8'd0;
