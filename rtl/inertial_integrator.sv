@@ -19,7 +19,8 @@ module inertial_integrator (
     logic signed [15:0] ptch_acc;
 
     // Sensor fusion correction
-    logic signed [26:0] fusion_ptch_offset;
+    logic signed [16:0] fusion_ptch_offset;
+    logic signed [16:0] ptch_delta;
 
     // 27-bit pitch accumulator
     logic signed [26:0] ptch_int;
@@ -33,21 +34,23 @@ module inertial_integrator (
     assign ptch_acc_product = AZ_comp * 10'sd327;
 
     assign ptch_acc = {{3{ptch_acc_product[25]}},ptch_acc_product[25:13]};
-
+    
     // Select direction of fusion
-    always_comb begin
-        if (ptch_acc > ptch)
-            fusion_ptch_offset = 27'sd1024;
-        else
-            fusion_ptch_offset = -27'sd1024;
-    end
+    assign fusion_ptch_offset = (ptch_acc > ptch) ? 17'sd1024 : -17'sd1024;
+    assign ptch_delta = fusion_ptch_offset - ptch_rt_comp;
+    // always_comb begin
+    //     if (ptch_acc > ptch)
+    //         fusion_ptch_offset = 27'sd1024;
+    //     else
+    //         fusion_ptch_offset = -27'sd1024;
+    // end
 
     // Integrator
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n)
             ptch_int <= 27'sd0;
         else if (vld)
-            ptch_int <= ptch_int - ptch_rt_comp + fusion_ptch_offset;
+            ptch_int <= ptch_int + ptch_delta;
     end
 
     assign ptch = ptch_int[26:11];
