@@ -17,13 +17,6 @@ module PWM11 (
     logic set_pwm2;
     logic rst_pwm2;
 
-    // Extended widths to prevent arithmetic overflow
-    logic [11:0] pwm2_start;
-    logic [11:0] pwm2_blank_end;
-
-    assign pwm2_start = {1'b0, duty} + {1'b0, NONOVERLAP};
-    assign pwm2_blank_end = pwm2_start + 12'd128;
-
 
     // 11-bit free-running counter
     always_ff @(posedge clk, negedge rst_n) begin
@@ -49,9 +42,8 @@ module PWM11 (
 
 
     // PWM2 control
-    // Use 12-bit comparison to prevent overflow
-    assign set_pwm2 = ({1'b0, cnt} >= pwm2_start);
-    assign rst_pwm2 = ~|cnt;
+    assign set_pwm2 = (cnt >= (duty + NONOVERLAP));
+    assign rst_pwm2 = ~cnt;
 
     always_ff @(posedge clk, negedge rst_n) begin
         if (!rst_n)
@@ -63,17 +55,11 @@ module PWM11 (
     end
 
 
-    // One pulse at the beginning of every PWM cycle
+    // one pulse at the beginning of every PWM cycle
     assign PWM_synch = ~|cnt;
 
 
-    // Blank the first 128 clocks of each PWM pulse
-    // Extended arithmetic prevents blanking window overflow
-    assign ovr_I_blank =
-        ((cnt >= NONOVERLAP) &&
-         (cnt < NONOVERLAP + 11'd128)) ||
-
-        (({1'b0, cnt} >= pwm2_start) &&
-         ({1'b0, cnt} < pwm2_blank_end));
+    // blank first 128 clocks of each PWM pulse
+    assign ovr_I_blank = ((cnt >= NONOVERLAP) && (cnt < NONOVERLAP + 11'd128)) || ((cnt >= (duty + NONOVERLAP)) && (cnt < (duty + NONOVERLAP + 11'd128)));
 
 endmodule
