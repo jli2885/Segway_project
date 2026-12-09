@@ -1,0 +1,80 @@
+# vsim -c -coverage -onfinish stop -l segway_suite.log work.Segway_tb -do "onerror {quit -code 1}; run -all; coverage save -instance /Segway_tb/iDUT segway_suite.ucdb; quit -f" 
+# Start time: 14:17:42 on Dec 09,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: /userspace/qzeng48/ece551/Newtb/Segway.sv(75): (vopt-2685) [TFMPC] - Too few port connections for 'iDRV'.  Expected 11, found 10.
+# ** Warning: /userspace/qzeng48/ece551/Newtb/Segway.sv(75): (vopt-2718) [TFMPC] - Missing connection for port 'OVR_I_shtdwn'.
+# ** Note: (vopt-143) Recognized 1 FSM in module "steer_en_SM(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "piezo_drv(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "SPI_main(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "inert_intf(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "Auth_blk(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "A2D_intf(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "SegwayModel(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "SPI_ADC128S(fast)".
+# ** Note: (vopt-143) Recognized 1 FSM in module "UART_tx(fast)".
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=2.
+# //  Questa Sim-64
+# //  Version 2025.1_2 linux_x86_64 Apr  7 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.Segway_tb(fast)
+# Loading work.SegwayModel(fast)
+# Loading work.ADC128S_FC(fast)
+# Loading work.Segway(fast)
+# Loading work.UART_tx(fast)
+# Loading work.rst_synch(fast)
+# onerror {quit -code 1}
+#  Warning: onerror command for use within macro
+#  run -all
+# PASS vehicle startup and rider-aware shutdown
+# PASS vehicle steering interlock (32768-clock qualification)
+# Combined motion lean=1 turn=1 hits=146 peak=2975 final=236
+# Combined motion lean=1 turn=-1 hits=162 peak=915 final=234
+# Combined motion lean=-1 turn=1 hits=162 peak=481 final=233
+# Combined motion lean=-1 turn=-1 hits=161 peak=496 final=191
+# PASS combined balancing and steering
+# Starting motor safety test
+# PASS temporary overcurrent protection and recovery
+# PASS persistent overcurrent shutdown
+# PASS motor safety and reset recovery
+# PASS startup, steering, combined motion, and motor safety
+# ----------------------------------------
+# Phase: Apply lean
+# Peak: 6594
+# Tail peak: 298
+# Final theta: 216
+# Residual ratio: 4.52%
+# Convergence: 95.48%
+# PASS: Apply lean
+# ----------------------------------------
+# ----------------------------------------
+# Phase: Remove lean
+# Peak: 4256
+# Tail peak: 243
+# Final theta: 188
+# Residual ratio: 5.71%
+# Convergence: 94.29%
+# PASS: Remove lean
+# ----------------------------------------
+# PASS: step response test
+# PASS: low battery piezo
+# PASS: too fast piezo
+# ** Note: $finish    : /userspace/qzeng48/ece551/Newtb/Segway_tb.sv(624)
+#    Time: 410188860 ns  Iteration: 1  Instance: /Segway_tb
+# Break at /userspace/qzeng48/ece551/Newtb/Segway_tb.sv line 624
+# Stopped at /userspace/qzeng48/ece551/Newtb/Segway_tb.sv line 624
+#  coverage save -instance /Segway_tb/iDUT segway_suite.ucdb
+#  quit -f
+# End time: 14:18:06 on Dec 09,2026, Elapsed time: 0:00:24
+# Errors: 0, Warnings: 2

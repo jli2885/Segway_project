@@ -1,0 +1,3349 @@
+Coverage Report by instance with details
+
+=================================================================================
+=== Instance: /iDUT/iAuth/iUART_rx
+=== Design Unit: work.UART_rx
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        29        29         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iAuth/iUART_rx
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/UART_rx.sv
+------------------------------------IF Branch------------------------------------
+    28                                       228     Count coming in to IF
+    28              1                          8     
+    31              1                        220     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    38                                        44     Count coming in to IF
+    38              1                          8     
+    40              1                         36     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    50                                  20509443     Count coming in to IF
+    50              1                   19719043     
+    52              1                     790400     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                  20509443     Count coming in to IF
+    55              1                   19717827     
+    57              1                       1216     
+                                          790400     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    62                                       364     Count coming in to IF
+    62              1                          8     
+    64              1                         16     
+    66              1                        160     
+                                             180     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    72                                       440     Count coming in to IF
+    72              1                          8     
+    74              1                        160     
+                                             272     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    82                                        92     Count coming in to IF
+    82              1                          8     
+    84              1                         32     
+    86              1                         16     
+                                              36     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    97                                       610     Count coming in to CASE
+    98              1                         37     
+    105             1                        572     
+    116             1                          1     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    99                                        37     Count coming in to IF
+    99              1                         16     
+                                              21     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    107                                      572     Count coming in to IF
+    107             1                        160     
+                                             412     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    109                                      160     Count coming in to IF
+    109             1                         16     
+                                             144     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       5         5         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iAuth/iUART_rx --
+
+  File /userspace/qzeng48/ece551/Newtb/UART_rx.sv
+----------------Focused Condition View-------------------
+Line       50 Item    1  (~receiving || tick)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       84 Item    1  (start || clr_rdy)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       109 Item    1  (bit_cnt == 9)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         3         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iAuth/iUART_rx --
+
+  File /userspace/qzeng48/ece551/Newtb/UART_rx.sv
+----------------Focused Expression View-----------------
+Line       44 Item    1  (tick_cnt == 0)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       45 Item    1  (tick && (phase_cnt == 0))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      40        40         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iAuth/iUART_rx --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/UART_rx.sv
+    27              1                        228     
+    29              1                          8     
+    30              1                          8     
+    32              1                        220     
+    33              1                        220     
+    37              1                         44     
+    39              1                          8     
+    41              1                         36     
+    44              1                     791618     
+    45              1                       3667     
+    49              1                   20509443     
+    51              1                   19719043     
+    53              1                     790400     
+    56              1                   19717827     
+    58              1                       1216     
+    61              1                        364     
+    63              1                          8     
+    65              1                         16     
+    67              1                        160     
+    71              1                        440     
+    73              1                          8     
+    75              1                        160     
+    78              1                        165     
+    81              1                         92     
+    83              1                          8     
+    85              1                         32     
+    87              1                         16     
+    90              1                        610     
+    91              1                        610     
+    92              1                        610     
+    93              1                        610     
+    94              1                        610     
+    95              1                        610     
+    100             1                         16     
+    101             1                         16     
+    106             1                        572     
+    108             1                        160     
+    110             1                         16     
+    111             1                         16     
+    116             1                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         90        90         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iAuth/iUART_rx --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         47 
+Toggled Node Count   =         47 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (90 of 90 bins)
+
+=================================================================================
+=== Instance: /iDUT/iAuth
+=== Design Unit: work.Auth_blk
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        15        15         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iAuth
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/Auth_blk.sv
+------------------------------------IF Branch------------------------------------
+    33                                        44     Count coming in to IF
+    33              1                          8     
+    35              1                         36     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    45                                        47     Count coming in to CASE
+    46              1                         19     
+    51              1                         22     
+    61              1                          4     
+    69              1                          2     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                        19     Count coming in to IF
+    47              1                          8     
+                                              11     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    53                                        22     Count coming in to IF
+    53              1                          6     
+                                              16     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    54                                         6     Count coming in to IF
+    54              1                          4     
+    56              1                          2     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    63                                         4     Count coming in to IF
+    63              1                          1     
+    65              1                          1     
+                                               2     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      4         4         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iAuth --
+
+  File /userspace/qzeng48/ece551/Newtb/Auth_blk.sv
+----------------Focused Expression View-----------------
+Line       27 Item    1  (rx_rdy && (rx_data == 71))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       28 Item    1  (rx_rdy && (rx_data == 83))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       3         3         0   100.00%
+    FSM Transitions                  5         5         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /iDUT/iAuth --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  46                 OFF                   0
+  51                  ON                   1
+  61            WAIT_OFF                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                     OFF                  22          
+                      ON                  18          
+                WAIT_OFF                   4          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  48                   0                   8          OFF -> ON                     
+  57                   1                   2          ON -> WAIT_OFF                
+  55                   2                   6          ON -> OFF                     
+  66                   3                   1          WAIT_OFF -> OFF               
+  64                   4                   1          WAIT_OFF -> ON                
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   3         3         0   100.00%
+        FSM Transitions              5         5         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      16        16         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iAuth --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/Auth_blk.sv
+    27              1                        193     
+    28              1                        193     
+    32              1                         44     
+    34              1                          8     
+    36              1                         36     
+    41              1                         47     
+    42              1                         47     
+    43              1                         47     
+    48              1                          8     
+    52              1                         22     
+    55              1                          4     
+    57              1                          2     
+    62              1                          4     
+    64              1                          1     
+    66              1                          1     
+    69              1                          2     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         32        32         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iAuth --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         19 
+Toggled Node Count   =         19 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (32 of 32 bins)
+
+=================================================================================
+=== Instance: /iDUT/iNEMO/iSPI
+=== Design Unit: work.SPI_main
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        32        32         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iNEMO/iSPI
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/SPI_main.sv
+------------------------------------IF Branch------------------------------------
+    32                                  20509447     Count coming in to IF
+    32              1                         46     
+    34              1                   16845559     
+    36              1                    3663842     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    41                                    537058     Count coming in to IF
+    41              1                          8     
+    43              1                     225467     
+                                          311583     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                  17027094     Count coming in to IF
+    47              1                          8     
+    49              1                      14092     
+    51              1                     225466     
+                                        16787528     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                    479128     Count coming in to IF
+    55              1                          8     
+    57              1                      14092     
+    59              1                     225466     
+                                          239562     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    64                                     56376     Count coming in to IF
+    64              1                          8     
+    67              1                      14092     
+    70              1                      14090     
+                                           28186     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    76                                     84560     Count coming in to IF
+    76              1                          8     
+    78              1                      84552     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    88                                    521398     Count coming in to CASE
+    89              1                      28184     
+    96              1                      42279     
+    101             1                     450934     
+    112             1                          1     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    91                                     28184     Count coming in to IF
+    91              1                      14092     
+                                           14092     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    98                                     42279     Count coming in to IF
+    98              1                      14092     
+                                           28187     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    102                                   450934     Count coming in to IF
+    102             1                     225466     
+                                          225468     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    104                                   225466     Count coming in to IF
+    104             1                      14090     
+                                          211376     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iNEMO/iSPI --
+
+  File /userspace/qzeng48/ece551/Newtb/SPI_main.sv
+----------------Focused Expression View-----------------
+Line       26 Item    1  (SCLK_div == 7)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       27 Item    1  (SCLK_div == 15)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       3         3         0   100.00%
+    FSM Transitions                  4         3         1    75.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /iDUT/iNEMO/iSPI --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  89                IDLE                   0
+  96               FRONT                   1
+ 101            TRANSFER                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE               28192          
+                   FRONT               28184          
+                TRANSFER               28184          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  93                   0               14092          IDLE -> FRONT                 
+  99                   1               14092          FRONT -> TRANSFER             
+ 108                   3               14091          TRANSFER -> IDLE              
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  77                   2          FRONT -> IDLE       
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   3         3         0   100.00%
+        FSM Transitions              4         3         1    75.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      43        43         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iNEMO/iSPI --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/SPI_main.sv
+    26              1                    3677935     
+    27              1                    3677935     
+    31              1                   20509447     
+    33              1                         46     
+    35              1                   16845559     
+    37              1                    3663842     
+    40              1                     537058     
+    42              1                          8     
+    44              1                     225467     
+    46              1                   17027094     
+    48              1                          8     
+    50              1                      14092     
+    52              1                     225466     
+    54              1                     479128     
+    56              1                          8     
+    58              1                      14092     
+    60              1                     225466     
+    63              1                      56376     
+    65              1                          8     
+    66              1                          8     
+    68              1                      14092     
+    69              1                      14092     
+    71              1                      14090     
+    72              1                      14090     
+    75              1                      84560     
+    77              1                          8     
+    79              1                      84552     
+    81              1                     521398     
+    82              1                     521398     
+    83              1                     521398     
+    84              1                     521398     
+    85              1                     521398     
+    86              1                     521398     
+    90              1                      28184     
+    92              1                      14092     
+    93              1                      14092     
+    99              1                      14092     
+    103             1                     225466     
+    106             1                      14090     
+    107             1                      14090     
+    108             1                      14090     
+    113             1                          1     
+    114             1                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         74        74         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iNEMO/iSPI --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         40 
+Toggled Node Count   =         40 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (74 of 74 bins)
+
+=================================================================================
+=== Instance: /iDUT/iNEMO/iINT
+=== Design Unit: work.inertial_integrator
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iNEMO/iINT
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/inertial_integrator.sv
+------------------------------------IF Branch------------------------------------
+    39                                      1491     Count coming in to IF
+    39              1                        746     
+    39              2                        745     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    50                                      9130     Count coming in to IF
+    50              1                          8     
+    52              1                       3519     
+                                            5603     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       1         1         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iNEMO/iINT --
+
+  File /userspace/qzeng48/ece551/Newtb/inertial_integrator.sv
+----------------Focused Condition View-------------------
+Line       39 Item    1  (ptch_acc > ptch)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      10        10         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iNEMO/iINT --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/inertial_integrator.sv
+    29              1                       1882     
+    31              1                       1242     
+    34              1                       1240     
+    36              1                       1240     
+    39              1                       1495     
+    40              1                       3128     
+    49              1                       9130     
+    51              1                          8     
+    53              1                       3519     
+    56              1                       1430     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        306       284        22    92.81%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iNEMO/iINT --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                          fusion_ptch_offset[0-10]           0           0                                0.00 
+
+Total Node Count     =        153 
+Toggled Node Count   =        142 
+Untoggled Node Count =         11 
+
+Toggle Coverage      =      92.81% (284 of 306 bins)
+
+=================================================================================
+=== Instance: /iDUT/iNEMO
+=== Design Unit: work.inert_intf
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        43        43         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iNEMO
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/inert_intf.sv
+------------------------------------IF Branch------------------------------------
+    65                                      5706     Count coming in to IF
+    65              1                          8     
+    68              1                       5698     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    77                                  20247273     Count coming in to IF
+    77              1                          8     
+    79              1                   20247265     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    86                                  20509447     Count coming in to IF
+    86              1                         46     
+    88              1                       3521     
+    90              1                   20505880     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    104                                 20509406     Count coming in to CASE
+    105             1                     262144     
+    112             1                       4096     
+    120             1                       4096     
+    128             1                       4096     
+    136             1                    5819681     
+    145             1                    3604738     
+    154             1                    3603642     
+    163             1                    3603456     
+    172             1                    3603456     
+    180             1                          1     
+Branch totals: 10 hits of 10 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    107                                   262144     Count coming in to IF
+    107             1                          4     
+                                          262140     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    114                                     4096     Count coming in to IF
+    114             1                          4     
+    117             1                       4092     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    122                                     4096     Count coming in to IF
+    122             1                          4     
+    125             1                       4092     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    130                                     4096     Count coming in to IF
+    130             1                          4     
+    133             1                       4092     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    138                                  5819681     Count coming in to IF
+    138             1                       3521     
+    142             1                    5816160     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    148                                  3604738     Count coming in to IF
+    148             1                       3520     
+    151             1                    3601218     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    157                                  3603642     Count coming in to IF
+    157             1                       3519     
+    160             1                    3600123     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    166                                  3603456     Count coming in to IF
+    166             1                       3519     
+    169             1                    3599937     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    174                                  3603456     Count coming in to IF
+    174             1                       3519     
+    177             1                    3599937     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    188                                  2689284     Count coming in to IF
+    188             1                    2685763     
+                                            3521     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    192                                  2688517     Count coming in to IF
+    192             1                    2684997     
+                                            3520     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    196                                  2688517     Count coming in to IF
+    196             1                    2684997     
+                                            3520     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    200                                  2688517     Count coming in to IF
+    200             1                    2684997     
+                                            3520     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       9         9         0   100.00%
+    FSM Transitions                 17        11         6    64.70%
+
+================================FSM Details================================
+
+FSM Coverage for instance /iDUT/iNEMO --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+ 105               INIT1                   0
+ 112               INIT2                   1
+ 120               INIT3                   2
+ 128               INIT4                   3
+ 136                WAIT                   4
+ 145               PTCHL                   5
+ 154               PTCHH                   6
+ 163                 AZL                   7
+ 172                 AZH                   8
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                   INIT1                  12          
+                   INIT2                4096          
+                   INIT3                4096          
+                   INIT4                4096          
+                    WAIT             5819681          
+                   PTCHL             3604738          
+                   PTCHH             3603642          
+                     AZL             3603456          
+                     AZH             3603456          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+ 109                   0                   4          INIT1 -> INIT2                
+ 116                   1                   4          INIT2 -> INIT3                
+ 124                   3                   4          INIT3 -> INIT4                
+ 132                   5                   4          INIT4 -> WAIT                 
+ 141                   7                3521          WAIT -> PTCHL                 
+  78                   8                   2          WAIT -> INIT1                 
+ 150                   9                3520          PTCHL -> PTCHH                
+ 159                  11                3519          PTCHH -> AZL                  
+  78                  12                   1          PTCHH -> INIT1                
+ 168                  13                3519          AZL -> AZH                    
+ 176                  15                3519          AZH -> WAIT                   
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  78                   2          INIT2 -> INIT1      
+  78                   4          INIT3 -> INIT1      
+  78                   6          INIT4 -> INIT1      
+  78                  10          PTCHL -> INIT1      
+  78                  14          AZL -> INIT1        
+  78                  16          AZH -> INIT1        
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   9         9         0   100.00%
+        FSM Transitions             17        11         6    64.70%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      73        73         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iNEMO --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/inert_intf.sv
+    64              1                       5706     
+    66              1                          8     
+    67              1                          8     
+    69              1                       5698     
+    70              1                       5698     
+    76              1                   20247273     
+    78              1                          8     
+    80              1                   20247265     
+    85              1                   20509447     
+    87              1                         46     
+    89              1                       3521     
+    91              1                   20505880     
+    93              1                   20509406     
+    94              1                   20509406     
+    95              1                   20509406     
+    96              1                   20509406     
+    97              1                   20509406     
+    98              1                   20509406     
+    99              1                   20509406     
+    100             1                   20509406     
+    101             1                   20509406     
+    102             1                   20509406     
+    106             1                     262144     
+    108             1                          4     
+    109             1                          4     
+    113             1                       4096     
+    115             1                          4     
+    116             1                          4     
+    118             1                       4092     
+    121             1                       4096     
+    123             1                          4     
+    124             1                          4     
+    126             1                       4092     
+    129             1                       4096     
+    131             1                          4     
+    132             1                          4     
+    134             1                       4092     
+    137             1                    5819681     
+    139             1                       3521     
+    140             1                       3521     
+    141             1                       3521     
+    143             1                    5816160     
+    146             1                    3604738     
+    147             1                    3604738     
+    149             1                       3520     
+    150             1                       3520     
+    152             1                    3601218     
+    155             1                    3603642     
+    156             1                    3603642     
+    158             1                       3519     
+    159             1                       3519     
+    161             1                    3600123     
+    164             1                    3603456     
+    165             1                    3603456     
+    167             1                       3519     
+    168             1                       3519     
+    170             1                    3599937     
+    173             1                    3603456     
+    175             1                       3519     
+    176             1                       3519     
+    178             1                    3599937     
+    181             1                          1     
+    182             1                          1     
+    187             1                    2689284     
+    189             1                    2685763     
+    191             1                    2688517     
+    193             1                    2684997     
+    195             1                    2688517     
+    197             1                    2684997     
+    199             1                    2688517     
+    201             1                    2684997     
+    203             1                       1242     
+    204             1                       1882     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        262       254         8    96.94%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iNEMO --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                          cmd[2-3]           0           0                                0.00 
+                                            cmd[7]           0           0                                0.00 
+                                           cmd[14]           0           0                                0.00 
+
+Total Node Count     =        140 
+Toggled Node Count   =        136 
+Untoggled Node Count =          4 
+
+Toggle Coverage      =      96.94% (254 of 262 bins)
+
+=================================================================================
+=== Instance: /iDUT/iBAL/iPID
+=== Design Unit: work.PID
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        22        16         6    72.72%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iBAL/iPID
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/PID.sv
+------------------------------------IF Branch------------------------------------
+    50                                      1160     Count coming in to IF
+    50              1                    ***0***     
+    50              2                       1160     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    50                                      1160     Count coming in to IF
+    50              3                    ***0***     
+    50              4                       1160     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    57                                      8534     Count coming in to IF
+    57              1                          8     
+    62              1                       8526     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    85                                      1553     Count coming in to IF
+    85              1                          8     
+    87              1                       1545     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    94                                       774     Count coming in to IF
+    94              1                    ***0***     
+    94              2                        774     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    94                                       774     Count coming in to IF
+    94              3                    ***0***     
+    94              4                        774     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    103                                  2360863     Count coming in to IF
+    103             1                          3     
+    103             2                    2360860     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    109                                  2360870     Count coming in to IF
+    109             1                    2360862     
+    109             2                          8     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    112                                  2360872     Count coming in to IF
+    112             1                          8     
+    114             1                    2360864     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    125                                     2718     Count coming in to IF
+    125             1                    ***0***     
+    125             2                       2718     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+------------------------------------IF Branch------------------------------------
+    125                                     2718     Count coming in to IF
+    125             3                    ***0***     
+    125             4                       2718     
+Branch totals: 1 hit of 2 branches = 50.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      12         0        12     0.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iBAL/iPID --
+
+  File /userspace/qzeng48/ece551/Newtb/PID.sv
+----------------Focused Condition View-------------------
+Line       50 Item    1  (~ptch[15] && |ptch[14:9])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+     ptch[15]         N  '_0' not hit             Hit '_0'
+  |ptch[14:9]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  ptch[15]_0            |ptch[14:9]                   
+  Row   2:          1  ptch[15]_1            -                             
+  Row   3:          1  |ptch[14:9]_0         ~ptch[15]                     
+  Row   4:    ***0***  |ptch[14:9]_1         ~ptch[15]                     
+
+----------------Focused Condition View-------------------
+Line       50 Item    2  (ptch[15] && ~&ptch[14:9])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+      ptch[15]         N  '_1' not hit             Hit '_1'
+  ~&ptch[14:9]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  ptch[15]_0            -                             
+  Row   2:    ***0***  ptch[15]_1            ~&ptch[14:9]                  
+  Row   3:          1  ~&ptch[14:9]_0        ptch[15]                      
+  Row   4:    ***0***  ~&ptch[14:9]_1        ptch[15]                      
+
+----------------Focused Condition View-------------------
+Line       94 Item    1  (~integrator[17] && |integrator[16:15])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+          Input Term   Covered  Reason for no coverage   Hint
+         -----------  --------  -----------------------  --------------
+      integrator[17]         N  '_0' not hit             Hit '_0'
+  |integrator[16:15]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  integrator[17]_0      |integrator[16:15]            
+  Row   2:          1  integrator[17]_1      -                             
+  Row   3:          1  |integrator[16:15]_0  ~integrator[17]               
+  Row   4:    ***0***  |integrator[16:15]_1  ~integrator[17]               
+
+----------------Focused Condition View-------------------
+Line       94 Item    2  (integrator[17] && ~&integrator[16:15])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+           Input Term   Covered  Reason for no coverage   Hint
+          -----------  --------  -----------------------  --------------
+       integrator[17]         N  '_1' not hit             Hit '_1'
+  ~&integrator[16:15]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target             Non-masking condition(s)      
+ ---------  ---------  --------------------   -------------------------     
+  Row   1:          1  integrator[17]_0       -                             
+  Row   2:    ***0***  integrator[17]_1       ~&integrator[16:15]           
+  Row   3:          1  ~&integrator[16:15]_0  integrator[17]                
+  Row   4:    ***0***  ~&integrator[16:15]_1  integrator[17]                
+
+----------------Focused Condition View-------------------
+Line       125 Item    1  (~sum[15] && |sum[14:11])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+   Input Term   Covered  Reason for no coverage   Hint
+  -----------  --------  -----------------------  --------------
+      sum[15]         N  '_0' not hit             Hit '_0'
+  |sum[14:11]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:    ***0***  sum[15]_0             |sum[14:11]                   
+  Row   2:          1  sum[15]_1             -                             
+  Row   3:          1  |sum[14:11]_0         ~sum[15]                      
+  Row   4:    ***0***  |sum[14:11]_1         ~sum[15]                      
+
+----------------Focused Condition View-------------------
+Line       125 Item    2  (sum[15] && ~&sum[14:11])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+    Input Term   Covered  Reason for no coverage   Hint
+   -----------  --------  -----------------------  --------------
+       sum[15]         N  '_1' not hit             Hit '_1'
+  ~&sum[14:11]         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  sum[15]_0             -                             
+  Row   2:    ***0***  sum[15]_1             ~&sum[14:11]                  
+  Row   3:          1  ~&sum[14:11]_0        sum[15]                       
+  Row   4:    ***0***  ~&sum[14:11]_1        sum[15]                       
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     11         6         5    54.54%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iBAL/iPID --
+
+  File /userspace/qzeng48/ece551/Newtb/PID.sv
+----------------Focused Expression View-----------------
+Line       66 Item    1  (vld && ~rider_off)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+-----------Focused Expression View (Bimodal)------------
+Line       72 Item    1  (((~SUM[17] & ptch_err_sat18[17]) & integrator[17]) | ((ptch_err_sat18[17] ~| integrator[17]) & SUM[17]))
+Expression totals: 0 of 3 input terms covered = 0.00%
+
+            Input Term   Covered  Reason for no coverage                  Hint
+           -----------  --------  --------------------------------------  --------------
+               SUM[17]         N  Both rows hit for same output ->0      Hit either row for output ->1
+    ptch_err_sat18[17]         N  Both rows hit for same output ->0      Hit either row for output ->1
+        integrator[17]         N  Both rows hit for same output ->0      Hit either row for output ->1
+
+    Rows:   Hits(->0)   Hits(->1)  FEC Target              Non-masking condition(s)                                                                                                               
+
+---------  ----------  ----------  --------------------    -------------------------                                                                                                              
+ Row   1:           1           0  SUM[17]_0               (integrator[17] && ptch_err_sat18[17]), (~((~SUM[17] & ptch_err_sat18[17]) & integrator[17]) && (ptch_err_sat18[17] ~| integrator[17]))
+ Row   2:           1           0  SUM[17]_1               (integrator[17] && ptch_err_sat18[17]), (ptch_err_sat18[17] ~| integrator[17])                                                         
+ Row   3:           1           0  ptch_err_sat18[17]_0    (integrator[17] && ~SUM[17]), (SUM[17] && ~integrator[17])                                                                             
+ Row   4:           1           0  ptch_err_sat18[17]_1    (integrator[17] && ~SUM[17]), (SUM[17] && ~integrator[17])                                                                             
+ Row   5:           1           0  integrator[17]_0        (~((ptch_err_sat18[17] ~| integrator[17]) & SUM[17]) && (~SUM[17] & ptch_err_sat18[17])), (SUM[17] && ~ptch_err_sat18[17])             
+ Row   6:           1           0  integrator[17]_1        (~SUM[17] & ptch_err_sat18[17]), (SUM[17] && ~ptch_err_sat18[17])                                                                      
+
+----------------Focused Expression View-----------------
+Line       77 Item    1  ((~rider_off && vld_q) && ~ov)
+Expression totals: 2 of 3 input terms covered = 66.66%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+   rider_off         Y
+       vld_q         Y
+          ov         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rider_off_0           (~ov && vld_q)                
+  Row   2:          1  rider_off_1           -                             
+  Row   3:          1  vld_q_0               ~rider_off                    
+  Row   4:          1  vld_q_1               (~ov && ~rider_off)           
+  Row   5:          1  ov_0                  (~rider_off && vld_q)         
+  Row   6:    ***0***  ov_1                  (~rider_off && vld_q)         
+
+----------------Focused Expression View-----------------
+Line       78 Item    1  (~rider_off && (~vld_q || ov))
+Expression totals: 2 of 3 input terms covered = 66.66%
+
+  Input Term   Covered  Reason for no coverage   Hint
+ -----------  --------  -----------------------  --------------
+   rider_off         Y
+       vld_q         Y
+          ov         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rider_off_0           (~vld_q || ov)                
+  Row   2:          1  rider_off_1           -                             
+  Row   3:          1  vld_q_0               ~rider_off                    
+  Row   4:          1  vld_q_1               (~rider_off && ~ov)           
+  Row   5:          1  ov_0                  (~rider_off && vld_q)         
+  Row   6:    ***0***  ov_1                  (~rider_off && vld_q)         
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      33        33         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iBAL/iPID --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/PID.sv
+    48              1                       1882     
+    50              1                       1162     
+    51              1                       1162     
+    56              1                       8534     
+    58              1                          8     
+    59              1                          8     
+    60              1                          8     
+    61              1                          8     
+    63              1                       8526     
+    64              1                       8526     
+    65              1                       8526     
+    66              1                       8526     
+    70              1                       1162     
+    71              1                       1937     
+    72              1                        477     
+    77              1                       5958     
+    78              1                       5958     
+    80              1                       6798     
+    84              1                       1553     
+    86              1                          8     
+    88              1                       1545     
+    94              1                        776     
+    103             1                    2360864     
+    109             1                    2360871     
+    111             1                    2360872     
+    113             1                          8     
+    115             1                    2360864     
+    118             1                       1160     
+    120             1                       1483     
+    121             1                        504     
+    122             1                       1162     
+    124             1                       3144     
+    125             1                       2721     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        628       578        50    92.03%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iBAL/iPID --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                     long_tmr[0-7]           0           0                                0.00 
+                                         mux2[0-7]           0           0                                0.00 
+                                         mux3[0-7]           0           0                                0.00 
+                                                ov           0           0                                0.00 
+
+Total Node Count     =        314 
+Toggled Node Count   =        289 
+Untoggled Node Count =         25 
+
+Toggle Coverage      =      92.03% (578 of 628 bins)
+
+=================================================================================
+=== Instance: /iDUT/iBAL/iSegwayMath
+=== Design Unit: work.SegwayMath
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        29        26         3    89.65%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iBAL/iSegwayMath
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/SegwayMath.sv
+------------------------------------IF Branch------------------------------------
+    52                                        18     Count coming in to IF
+    52              1                          2     
+    54              1                    ***0***     
+    56              1                         16     
+Branch totals: 2 hits of 3 branches = 66.66%
+
+------------------------------------IF Branch------------------------------------
+    67                                      3562     Count coming in to IF
+    67              1                          8     
+    72              1                         14     
+    77              1                       3540     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    90                                        18     Count coming in to IF
+    90              1                         13     
+    90              2                          5     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    96                                      2769     Count coming in to IF
+    96              1                          8     
+    99              1                         14     
+    102             1                       2747     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    110                                     2761     Count coming in to IF
+    110             1                       1074     
+    110             2                       1687     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    113                                     2764     Count coming in to IF
+    113             1                       1442     
+    116             1                       1322     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    120                                     2761     Count coming in to IF
+    120             1                       1180     
+    120             2                       1581     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    123                                     2764     Count coming in to IF
+    123             1                       1442     
+    126             1                       1322     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    130                                     2764     Count coming in to IF
+    130             1                         14     
+                                            2750     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    136                                     2764     Count coming in to IF
+    136             1                          1     
+    138             1                    ***0***     
+    140             1                       2763     
+Branch totals: 2 hits of 3 branches = 66.66%
+
+------------------------------------IF Branch------------------------------------
+    143                                     2764     Count coming in to IF
+    143             1                          1     
+    145             1                    ***0***     
+    147             1                       2763     
+Branch totals: 2 hits of 3 branches = 66.66%
+
+------------------------------------IF Branch------------------------------------
+    151                                     2764     Count coming in to IF
+    151             1                          1     
+    154             1                       2763     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                      16        10         6    62.50%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iBAL/iSegwayMath --
+
+  File /userspace/qzeng48/ece551/Newtb/SegwayMath.sv
+----------------Focused Condition View-------------------
+Line       52 Item    1  (steer_pot < 512)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       54 Item    1  (steer_pot > 3584)
+Condition totals: 0 of 1 input term covered = 0.00%
+
+          Input Term   Covered  Reason for no coverage   Hint
+         -----------  --------  -----------------------  --------------
+  (steer_pot > 3584)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (steer_pot > 3584)_0  -                             
+  Row   2:    ***0***  (steer_pot > 3584)_1  -                             
+
+----------------Focused Condition View-------------------
+Line       113 Item    1  ((lft_torque_pipe > -42) && (lft_torque_pipe < 42))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       123 Item    1  ((rght_torque_pipe > -42) && (rght_torque_pipe < 42))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       136 Item    1  (~lft_shaped[12] && lft_shaped[11])
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       138 Item    1  (lft_shaped[12] && ~lft_shaped[11])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+      Input Term   Covered  Reason for no coverage   Hint
+     -----------  --------  -----------------------  --------------
+  lft_shaped[12]         N  '_1' not hit             Hit '_1'
+  lft_shaped[11]         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  lft_shaped[12]_0      -                             
+  Row   2:    ***0***  lft_shaped[12]_1      ~lft_shaped[11]               
+  Row   3:    ***0***  lft_shaped[11]_0      lft_shaped[12]                
+  Row   4:          1  lft_shaped[11]_1      lft_shaped[12]                
+
+----------------Focused Condition View-------------------
+Line       143 Item    1  (~rght_shaped[12] && rght_shaped[11])
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       145 Item    1  (rght_shaped[12] && ~rght_shaped[11])
+Condition totals: 0 of 2 input terms covered = 0.00%
+
+       Input Term   Covered  Reason for no coverage   Hint
+      -----------  --------  -----------------------  --------------
+  rght_shaped[12]         N  '_1' not hit             Hit '_1'
+  rght_shaped[11]         N  '_0' not hit             Hit '_0'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  rght_shaped[12]_0     -                             
+  Row   2:    ***0***  rght_shaped[12]_1     ~rght_shaped[11]              
+  Row   3:    ***0***  rght_shaped[11]_0     rght_shaped[12]               
+  Row   4:          1  rght_shaped[11]_1     rght_shaped[12]               
+
+----------------Focused Condition View-------------------
+Line       151 Item    1  ((lft_spd > 1536) || (rght_spd > 1536))
+Condition totals: 1 of 2 input terms covered = 50.00%
+
+         Input Term   Covered  Reason for no coverage   Hint
+        -----------  --------  -----------------------  --------------
+   (lft_spd > 1536)         Y
+  (rght_spd > 1536)         N  '_1' not hit             Hit '_1'
+
+     Rows:       Hits  FEC Target            Non-masking condition(s)      
+ ---------  ---------  --------------------  -------------------------     
+  Row   1:          1  (lft_spd > 1536)_0    ~(rght_spd > 1536)            
+  Row   2:          1  (lft_spd > 1536)_1    -                             
+  Row   3:          1  (rght_spd > 1536)_0   ~(lft_spd > 1536)             
+  Row   4:    ***0***  (rght_spd > 1536)_1   ~(lft_spd > 1536)             
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      54        51         3    94.44%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iBAL/iSegwayMath --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/SegwayMath.sv
+    47              1                       3832     
+    48              1                       3832     
+    50              1                         18     
+    53              1                          2     
+    55              1                    ***0***     
+    57              1                         16     
+    60              1                         18     
+    61              1                         18     
+    62              1                         18     
+    66              1                       3562     
+    68              1                          8     
+    69              1                          8     
+    70              1                          8     
+    71              1                          8     
+    73              1                         14     
+    74              1                         14     
+    75              1                         14     
+    76              1                         14     
+    78              1                       3540     
+    79              1                       3540     
+    80              1                       3540     
+    81              1                       3540     
+    86              1                       3160     
+    87              1                       3149     
+    89              1                       2736     
+    90              1                         19     
+    91              1                       2749     
+    92              1                       2749     
+    95              1                       2769     
+    97              1                          8     
+    98              1                          8     
+    100             1                         14     
+    101             1                         14     
+    103             1                       2747     
+    104             1                       2747     
+    108             1                       2764     
+    110             1                       2764     
+    111             1                       2764     
+    115             1                       1442     
+    117             1                       1322     
+    120             1                       2764     
+    121             1                       2764     
+    125             1                       1442     
+    127             1                       1322     
+    131             1                         14     
+    132             1                         14     
+    137             1                          1     
+    139             1                    ***0***     
+    141             1                       2763     
+    144             1                          1     
+    146             1                    ***0***     
+    148             1                       2763     
+    153             1                          1     
+    155             1                       2763     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        656       579        77    88.26%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iBAL/iSegwayMath --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                   lft_offset[0-3]           0           0                                0.00 
+                                  rght_offset[0-3]           0           0                                0.00 
+                                 steer_active[0-4]           0           0                                0.00 
+                               steer_centered[1-8]           0           0                                0.00 
+                                  steer_mult3[2-8]           0           0                                0.00 
+                           steer_partial_pipe[0-4]           0           0                                0.00 
+                                 steer_scaled[0-4]           0           0                                0.00 
+                                          too_fast           0           1                               50.00 
+
+Total Node Count     =        328 
+Toggled Node Count   =        289 
+Untoggled Node Count =         39 
+
+Toggle Coverage      =      88.26% (579 of 656 bins)
+
+=================================================================================
+=== Instance: /iDUT/iBAL
+=== Design Unit: work.balance_cntrl
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        12        12         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iBAL
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/balance_cntrl.sv
+------------------------------------IF Branch------------------------------------
+    45                                      1202     Count coming in to IF
+    45              1                          8     
+    49              1                         18     
+    53              1                       1176     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    62                                      3916     Count coming in to IF
+    62              1                          8     
+    67              1                         63     
+    72              1                       3845     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    94                                      2771     Count coming in to IF
+    94              1                       2747     
+    94              2                         24     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    95                                      2771     Count coming in to IF
+    95              1                       2747     
+    95              2                         24     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    96                                        25     Count coming in to IF
+    96              1                          9     
+    96              2                         16     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       4         4         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iBAL --
+
+  File /userspace/qzeng48/ece551/Newtb/balance_cntrl.sv
+----------------Focused Condition View-------------------
+Line       94 Item    1  (rst_n && pwr_up)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       95 Item    1  (rst_n && pwr_up)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      3         3         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iBAL --
+
+  File /userspace/qzeng48/ece551/Newtb/balance_cntrl.sv
+----------------Focused Expression View-----------------
+Line       96 Item    1  ((rst_n && pwr_up)? too_fast_math: 1'b0)
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      26        26         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iBAL --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/balance_cntrl.sv
+    44              1                       1202     
+    46              1                          8     
+    47              1                          8     
+    48              1                          8     
+    50              1                         18     
+    51              1                         18     
+    52              1                         18     
+    54              1                       1176     
+    55              1                       1176     
+    56              1                       1176     
+    61              1                       3916     
+    63              1                          8     
+    64              1                          8     
+    65              1                          8     
+    66              1                          8     
+    68              1                         63     
+    69              1                         63     
+    70              1                         63     
+    71              1                         63     
+    73              1                       3845     
+    74              1                       3845     
+    75              1                       3845     
+    76              1                       3845     
+    94              1                       2772     
+    95              1                       2772     
+    96              1                         27     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        198       197         1    99.49%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iBAL --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                     too_fast_math           0           1                               50.00 
+
+Total Node Count     =         99 
+Toggled Node Count   =         98 
+Untoggled Node Count =          1 
+
+Toggle Coverage      =      99.49% (197 of 198 bins)
+
+=================================================================================
+=== Instance: /iDUT/iSTR/iSM
+=== Design Unit: work.steer_en_SM
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        23        23         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iSTR/iSM
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/steer_en_SM.sv
+------------------------------------IF Branch------------------------------------
+    20                                        46     Count coming in to IF
+    20              1                          8     
+    22              1                         38     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    29                                      1086     Count coming in to CASE
+    30              1                         14     
+    35              1                         25     
+    35              2                       1046     
+    48              1                          1     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    31                                        14     Count coming in to IF
+    31              1                          6     
+                                               8     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    37                                      1071     Count coming in to IF
+    37              1                          4     
+    39              1                         22     
+    42              1                       1045     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    40                                        22     Count coming in to IF
+    40              1                          5     
+                                              17     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    43                                      1045     Count coming in to IF
+    43              1                          2     
+                                            1043     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    58                                        44     Count coming in to CASE
+    59              1                         14     
+    64              1                         20     
+    70              1                          9     
+    76              1                          1     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    66                                        20     Count coming in to IF
+    66              1                         13     
+                                               7     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    72                                         9     Count coming in to IF
+    72              1                          3     
+                                               6     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       3         3         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iSTR/iSM --
+
+  File /userspace/qzeng48/ece551/Newtb/steer_en_SM.sv
+----------------Focused Condition View-------------------
+Line       39 Item    1  (state == 1)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       40 Item    1  (~diff_gt_1_4 && tmr_full)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       3         3         0   100.00%
+    FSM Transitions                  5         5         0   100.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /iDUT/iSTR/iSM --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  30                IDLE                   0
+  35        WAIT_BALANCE                   1
+  35       STEER_ENABLED                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                  20          
+            WAIT_BALANCE                  16          
+           STEER_ENABLED                  10          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  32                   0                   6          IDLE -> WAIT_BALANCE          
+  38                   1                   3          WAIT_BALANCE -> IDLE          
+  41                   2                   5          WAIT_BALANCE -> STEER_ENABLED          
+  38                   3                   2          STEER_ENABLED -> IDLE          
+  44                   4                   2          STEER_ENABLED -> WAIT_BALANCE          
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   3         3         0   100.00%
+        FSM Transitions              5         5         0   100.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      21        21         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iSTR/iSM --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/steer_en_SM.sv
+    19              1                         46     
+    21              1                          8     
+    23              1                         38     
+    27              1                       1086     
+    28              1                       1086     
+    32              1                          6     
+    38              1                          4     
+    41              1                          5     
+    44              1                          2     
+    48              1                          1     
+    53              1                         44     
+    54              1                         44     
+    55              1                         44     
+    56              1                         44     
+    60              1                         14     
+    61              1                         14     
+    67              1                         13     
+    71              1                          9     
+    73              1                          3     
+    77              1                          1     
+    78              1                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         14        14         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iSTR/iSM --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =          7 
+Toggled Node Count   =          7 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (14 of 14 bins)
+
+=================================================================================
+=== Instance: /iDUT/iSTR
+=== Design Unit: work.steer_en
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         5         5         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iSTR
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/steer_en.sv
+------------------------------------IF Branch------------------------------------
+    27                                        26     Count coming in to IF
+    27              1                         24     
+    27              2                          2     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    43                                  20509447     Count coming in to IF
+    43              1                         46     
+    45              1                    3228783     
+    47              1                   17280618     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       1         1         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iSTR --
+
+  File /userspace/qzeng48/ece551/Newtb/steer_en.sv
+----------------Focused Condition View-------------------
+Line       26 Item    1  (lft_ld >= rght_ld)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      4         4         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iSTR --
+
+  File /userspace/qzeng48/ece551/Newtb/steer_en.sv
+----------------Focused Expression View-----------------
+Line       30 Item    1  (sum > (512 + 64))
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       31 Item    1  (sum < (512 - 64))
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       38 Item    1  (abs_diff > sum_1_4)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       39 Item    1  (abs_diff > sum_15_16)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      14        14         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iSTR --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/steer_en.sv
+    25              1                         27     
+    26              1                         27     
+    30              1                         27     
+    31              1                         27     
+    34              1                         27     
+    36              1                         27     
+    37              1                         27     
+    38              1                         52     
+    39              1                         52     
+    42              1                   20509447     
+    44              1                         46     
+    46              1                    3228783     
+    48              1                   17280618     
+    52              1                   17280626     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        204       184        20    90.19%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iSTR --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                       abs_diff[1]           0           0                                0.00 
+                                      abs_diff[10]           0           0                                0.00 
+                                    sum_1_4[11-12]           0           0                                0.00 
+                                     sum_15_16[12]           0           0                                0.00 
+                                    sum_times15[1]           0           0                                0.00 
+                                   sum_times15[16]           0           0                                0.00 
+                                        tmr[23-25]           0           0                                0.00 
+
+Total Node Count     =        102 
+Toggled Node Count   =         92 
+Untoggled Node Count =         10 
+
+Toggle Coverage      =      90.19% (184 of 204 bins)
+
+=================================================================================
+=== Instance: /iDUT/iDRV/iPWM_lft
+=== Design Unit: work.PWM11
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10        10         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iDRV/iPWM_lft
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/PWM11.sv
+------------------------------------IF Branch------------------------------------
+    23                                  20509447     Count coming in to IF
+    23              1                         46     
+    25              1                   20509401     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                     29762     Count coming in to IF
+    35              1                          8     
+    37              1                       9720     
+    39              1                      10016     
+                                           10018     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    49                                     29761     Count coming in to IF
+    49              1                          8     
+    51              1                      10016     
+    53              1                       9721     
+                                           10016     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      7         7         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iDRV/iPWM_lft --
+
+  File /userspace/qzeng48/ece551/Newtb/PWM11.sv
+----------------Focused Expression View-----------------
+Line       31 Item    1  (cnt >= 64)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       32 Item    1  (cnt >= duty)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       45 Item    1  (cnt >= (duty + 64))
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       63 Item    1  (((cnt >= 64) && (cnt < (64 + 128))) || ((cnt >= (duty + 64)) && (cnt < ((duty + 64) + 128))))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      17        17         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iDRV/iPWM_lft --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/PWM11.sv
+    22              1                   20509447     
+    24              1                         46     
+    26              1                   20509401     
+    31              1                   20509406     
+    32              1                   20509406     
+    34              1                      29762     
+    36              1                          8     
+    38              1                       9720     
+    40              1                      10016     
+    45              1                   20509406     
+    46              1                   20509406     
+    48              1                      29761     
+    50              1                          8     
+    52              1                      10016     
+    54              1                       9721     
+    59              1                   20509406     
+    63              1                   20509406     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         38        38         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iDRV/iPWM_lft --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         19 
+Toggled Node Count   =         19 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (38 of 38 bins)
+
+=================================================================================
+=== Instance: /iDUT/iDRV/iPWM_rght
+=== Design Unit: work.PWM11
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        10        10         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iDRV/iPWM_rght
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/PWM11.sv
+------------------------------------IF Branch------------------------------------
+    23                                  20509447     Count coming in to IF
+    23              1                         46     
+    25              1                   20509401     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    35                                     29762     Count coming in to IF
+    35              1                          8     
+    37              1                       9720     
+    39              1                      10016     
+                                           10018     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    49                                     29761     Count coming in to IF
+    49              1                          8     
+    51              1                      10016     
+    53              1                       9721     
+                                           10016     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      7         7         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iDRV/iPWM_rght --
+
+  File /userspace/qzeng48/ece551/Newtb/PWM11.sv
+----------------Focused Expression View-----------------
+Line       31 Item    1  (cnt >= 64)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       32 Item    1  (cnt >= duty)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       45 Item    1  (cnt >= (duty + 64))
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       63 Item    1  (((cnt >= 64) && (cnt < (64 + 128))) || ((cnt >= (duty + 64)) && (cnt < ((duty + 64) + 128))))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      17        17         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iDRV/iPWM_rght --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/PWM11.sv
+    22              1                   20509447     
+    24              1                         46     
+    26              1                   20509401     
+    31              1                   20509406     
+    32              1                   20509406     
+    34              1                      29762     
+    36              1                          8     
+    38              1                       9720     
+    40              1                      10016     
+    45              1                   20509406     
+    46              1                   20509406     
+    48              1                      29761     
+    50              1                          8     
+    52              1                      10016     
+    54              1                       9721     
+    59              1                   20509406     
+    63              1                   20509406     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         38        38         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iDRV/iPWM_rght --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         19 
+Toggled Node Count   =         19 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (38 of 38 bins)
+
+=================================================================================
+=== Instance: /iDUT/iDRV
+=== Design Unit: work.mtr_drv
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        26        26         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iDRV
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/mtr_drv.sv
+------------------------------------IF Branch------------------------------------
+    41                                     22784     Count coming in to IF
+    41              1                          8     
+    44              1                      10016     
+                                           12760     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    68                                     38901     Count coming in to IF
+    68              1                          8     
+    72              1                      38893     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    87                                     20145     Count coming in to IF
+    87              1                          9     
+    89              1                         34     
+    93              1                          3     
+                                           20099     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    105                                    20136     Count coming in to IF
+    105             1                      10016     
+    107             1                         52     
+                                           10068     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    116                                    20040     Count coming in to IF
+    116             1                          8     
+    118             1                      10016     
+                                           10016     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    125                                       49     Count coming in to IF
+    125             1                          8     
+    127             1                          1     
+                                              40     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    134                                    19618     Count coming in to IF
+    134             1                        201     
+    134             2                      19417     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    135                                    19616     Count coming in to IF
+    135             1                        201     
+    135             2                      19415     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    136                                    19618     Count coming in to IF
+    136             1                        201     
+    136             2                      19417     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    137                                    19616     Count coming in to IF
+    137             1                        201     
+    137             2                      19415     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       6         6         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iDRV --
+
+  File /userspace/qzeng48/ece551/Newtb/mtr_drv.sv
+----------------Focused Condition View-------------------
+Line       89 Item    1  (OVR_I_rise & OVR_I_inc_blank_n)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       93 Item    1  ((&PWM_cycle_cnt & PWM_synch) & |OVR_I_cnt)
+Condition totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       127 Item    1  (OVR_I_cnt == 31)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     22        22         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iDRV --
+
+  File /userspace/qzeng48/ece551/Newtb/mtr_drv.sv
+----------------Focused Expression View-----------------
+Line       74 Item    1  ((~ovr_I_blank_L & OVR_I_lft) | (~ovr_I_blank_R & OVR_I_rght))
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       79 Item    1  (OVR_I_ff2 & ~OVR_I_ff3)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       134 Item    1  (((~OVR_I_inc_blank_n | OVR_I_ff2) | OVR_I_shtdwn)? 1'b0: PWM_lft)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       135 Item    1  (((~OVR_I_inc_blank_n | OVR_I_ff2) | OVR_I_shtdwn)? 1'b0: PWM_lft_n)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       136 Item    1  (((~OVR_I_inc_blank_n | OVR_I_ff2) | OVR_I_shtdwn)? 1'b0: PWM_rght)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       137 Item    1  (((~OVR_I_inc_blank_n | OVR_I_ff2) | OVR_I_shtdwn)? 1'b0: PWM_rght_n)
+Expression totals: 4 of 4 input terms covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      31        31         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iDRV --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/mtr_drv.sv
+    34              1                          4     
+    40              1                      22784     
+    42              1                          8     
+    43              1                          8     
+    45              1                      10016     
+    46              1                      10016     
+    67              1                      38901     
+    69              1                          8     
+    70              1                          8     
+    71              1                          8     
+    74              1                      38893     
+    75              1                      38893     
+    76              1                      38893     
+    79              1                        210     
+    86              1                      20145     
+    88              1                          9     
+    92              1                         34     
+    97              1                          3     
+    104             1                      20136     
+    106             1                      10016     
+    108             1                         52     
+    115             1                      20040     
+    117             1                          8     
+    119             1                      10016     
+    124             1                         49     
+    126             1                          8     
+    128             1                          1     
+    134             1                      19621     
+    135             1                      19619     
+    136             1                      19621     
+    137             1                      19619     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        138        92        46    66.66%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iDRV --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                               LED           0           0                                0.00 
+                                     lft_mag[0-10]           0           0                                0.00 
+                                    rght_mag[0-10]           0           0                                0.00 
+
+Total Node Count     =         69 
+Toggled Node Count   =         46 
+Untoggled Node Count =         23 
+
+Toggle Coverage      =      66.66% (92 of 138 bins)
+
+=================================================================================
+=== Instance: /iDUT/iA2D/iSPI
+=== Design Unit: work.SPI_main
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        32        32         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iA2D/iSPI
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/SPI_main.sv
+------------------------------------IF Branch------------------------------------
+    32                                  20509447     Count coming in to IF
+    32              1                         46     
+    34              1                   18680056     
+    36              1                    1829345     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    41                                    256318     Count coming in to IF
+    41              1                          8     
+    43              1                     112575     
+                                          143735     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                    259835     Count coming in to IF
+    47              1                          8     
+    49              1                       7036     
+    51              1                     112574     
+                                          140217     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    55                                    239232     Count coming in to IF
+    55              1                          8     
+    57              1                       7036     
+    59              1                     112574     
+                                          119614     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    64                                     28152     Count coming in to IF
+    64              1                          8     
+    67              1                       7036     
+    70              1                       7034     
+                                           14074     All False Count
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    76                                     42224     Count coming in to IF
+    76              1                          8     
+    78              1                      42216     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    88                                    253295     Count coming in to CASE
+    89              1                      14072     
+    96              1                      14072     
+    101             1                     225150     
+    112             1                          1     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    91                                     14072     Count coming in to IF
+    91              1                       7036     
+                                            7036     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    98                                     14072     Count coming in to IF
+    98              1                       7036     
+                                            7036     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    102                                   225150     Count coming in to IF
+    102             1                     112574     
+                                          112576     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    104                                   112574     Count coming in to IF
+    104             1                       7034     
+                                          105540     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      2         2         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iA2D/iSPI --
+
+  File /userspace/qzeng48/ece551/Newtb/SPI_main.sv
+----------------Focused Expression View-----------------
+Line       26 Item    1  (SCLK_div == 7)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       27 Item    1  (SCLK_div == 15)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       3         3         0   100.00%
+    FSM Transitions                  4         3         1    75.00%
+
+================================FSM Details================================
+
+FSM Coverage for instance /iDUT/iA2D/iSPI --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  89                IDLE                   0
+  96               FRONT                   1
+ 101            TRANSFER                   2
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE               14080          
+                   FRONT               14072          
+                TRANSFER               14072          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  93                   0                7036          IDLE -> FRONT                 
+  99                   1                7036          FRONT -> TRANSFER             
+ 108                   3                7035          TRANSFER -> IDLE              
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  77                   2          FRONT -> IDLE       
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   3         3         0   100.00%
+        FSM Transitions              4         3         1    75.00%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      43        43         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iA2D/iSPI --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/SPI_main.sv
+    26              1                    1836382     
+    27              1                    1836382     
+    31              1                   20509447     
+    33              1                         46     
+    35              1                   18680056     
+    37              1                    1829345     
+    40              1                     256318     
+    42              1                          8     
+    44              1                     112575     
+    46              1                     259835     
+    48              1                          8     
+    50              1                       7036     
+    52              1                     112574     
+    54              1                     239232     
+    56              1                          8     
+    58              1                       7036     
+    60              1                     112574     
+    63              1                      28152     
+    65              1                          8     
+    66              1                          8     
+    68              1                       7036     
+    69              1                       7036     
+    71              1                       7034     
+    72              1                       7034     
+    75              1                      42224     
+    77              1                          8     
+    79              1                      42216     
+    81              1                     253295     
+    82              1                     253295     
+    83              1                     253295     
+    84              1                     253295     
+    85              1                     253295     
+    86              1                     253295     
+    90              1                      14072     
+    92              1                       7036     
+    93              1                       7036     
+    99              1                       7036     
+    103             1                     112574     
+    106             1                       7034     
+    107             1                       7034     
+    108             1                       7034     
+    113             1                          1     
+    114             1                          1     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                         74        74         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iA2D/iSPI --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =         40 
+Toggled Node Count   =         40 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (74 of 74 bins)
+
+=================================================================================
+=== Instance: /iDUT/iA2D
+=== Design Unit: work.A2D_intf
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        26        25         1    96.15%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iA2D
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/A2D_intf.sv
+------------------------------------CASE Branch------------------------------------
+    28                                      3521     Count coming in to CASE
+    29              1                        881     
+    30              1                        881     
+    31              1                        880     
+    32              1                        878     
+    33              1                          1     
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    47                                     24635     Count coming in to IF
+    47              1                          8     
+    49              1                      24627     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    54                                     86376     Count coming in to IF
+    54              1                          8     
+    60              1                       3517     
+                                           82851     All False Count
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    61                                      3517     Count coming in to CASE
+    62              1                        881     
+    63              1                        880     
+    64              1                        878     
+    65              1                        878     
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.00%
+
+------------------------------------CASE Branch------------------------------------
+    75                                     28148     Count coming in to CASE
+    76              1                       7040     
+    83              1                      10555     
+    88              1                       3517     
+    93              1                       7034     
+    100             1                          2     
+Branch totals: 5 hits of 5 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    77                                      7040     Count coming in to IF
+    77              1                       3519     
+                                            3521     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    84                                     10555     Count coming in to IF
+    84              1                       3517     
+                                            7038     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    94                                      7034     Count coming in to IF
+    94              1                       3517     
+                                            3517     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       4         4         0   100.00%
+    FSM Transitions                  6         5         1    83.33%
+
+================================FSM Details================================
+
+FSM Coverage for instance /iDUT/iA2D --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  76                IDLE                   0
+  83          WAIT_FIRST                   1
+  88        START_SECOND                   2
+  93         WAIT_SECOND                   3
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                7046          
+              WAIT_FIRST                7038          
+            START_SECOND                3517          
+             WAIT_SECOND                7034          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+  79                   0                3519          IDLE -> WAIT_FIRST            
+  85                   1                3517          WAIT_FIRST -> START_SECOND          
+  48                   2                   1          WAIT_FIRST -> IDLE            
+  90                   3                3517          START_SECOND -> WAIT_SECOND          
+  96                   5                3517          WAIT_SECOND -> IDLE           
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  48                   4          START_SECOND -> IDLE
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   4         4         0   100.00%
+        FSM Transitions              6         5         1    83.33%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      33        33         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iA2D --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/A2D_intf.sv
+    27              1                       3521     
+    29              1                        881     
+    30              1                        881     
+    31              1                        880     
+    32              1                        878     
+    33              1                          1     
+    38              1                       3521     
+    46              1                      24635     
+    48              1                          8     
+    50              1                      24627     
+    53              1                      86376     
+    55              1                          8     
+    56              1                          8     
+    57              1                          8     
+    58              1                          8     
+    59              1                          8     
+    62              1                        881     
+    63              1                        880     
+    64              1                        878     
+    65              1                        878     
+    67              1                       3517     
+    70              1                      28148     
+    71              1                      28148     
+    72              1                      28148     
+    73              1                      28148     
+    78              1                       3519     
+    79              1                       3519     
+    85              1                       3517     
+    89              1                       3517     
+    90              1                       3517     
+    95              1                       3517     
+    96              1                       3517     
+    100             1                          2     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        184       124        60    67.39%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iA2D --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                         batt[0-9]           0           0                                0.00 
+                                       lft_ld[0-1]           0           0                                0.00 
+                                         lft_ld[4]           0           0                                0.00 
+                                         lft_ld[7]           0           0                                0.00 
+                                        lft_ld[10]           0           0                                0.00 
+                                        rght_ld[7]           0           0                                0.00 
+                                       rght_ld[10]           0           0                                0.00 
+                                     wt_data[0-10]           0           0                                0.00 
+                                    wt_data[14-15]           0           0                                0.00 
+
+Total Node Count     =         96 
+Toggled Node Count   =         66 
+Untoggled Node Count =         30 
+
+Toggle Coverage      =      67.39% (124 of 184 bins)
+
+=================================================================================
+=== Instance: /iDUT/iBUZZ
+=== Design Unit: work.piezo_drv
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                        38        37         1    97.36%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iBUZZ
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/piezo_drv.sv
+------------------------------------IF Branch------------------------------------
+    54                                        28     Count coming in to IF
+    54              1                          1     
+    54              2                         27     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    58                                       101     Count coming in to IF
+    58              1                         10     
+    58              2                         91     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    61                                        90     Count coming in to CASE
+    62              1                         20     
+    66              1                         20     
+    70              1                          7     
+    74              1                          7     
+    78              1                         11     
+    82              1                         25     
+Branch totals: 6 hits of 6 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    91                                        84     Count coming in to IF
+    91              1                         26     
+    93              1                         16     
+    95              1                         42     
+Branch totals: 3 hits of 3 branches = 100.00%
+
+------------------------------------CASE Branch------------------------------------
+    96                                        42     Count coming in to CASE
+    97              1                         20     
+    105             1                         14     
+    105             2                          6     
+    109             1                          2     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    98                                        20     Count coming in to IF
+    98              1                         13     
+                                               7     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    99                                        13     Count coming in to IF
+    99              1                          5     
+    101             1                          8     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    106                                       20     Count coming in to IF
+    106             1                          7     
+                                              13     All False Count
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    115                                       62     Count coming in to IF
+    115             1                          8     
+    117             1                         54     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    123                                 13484780     Count coming in to IF
+    123             1                          8     
+    125             1                         18     
+    127             1                         13     
+    129             1                   13484741     
+                                         ***0***     All False Count
+Branch totals: 4 hits of 5 branches = 80.00%
+
+------------------------------------IF Branch------------------------------------
+    134                                 11880977     Count coming in to IF
+    134             1                          8     
+    139             1                         40     
+    144             1                         73     
+    153             1                   11880856     
+Branch totals: 4 hits of 4 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    145                                       73     Count coming in to IF
+    145             1                         12     
+    147             1                         61     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+------------------------------------IF Branch------------------------------------
+    155                                 11880856     Count coming in to IF
+    155             1                      73548     
+    158             1                   11807308     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Condition Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Conditions                       7         7         0   100.00%
+
+================================Condition Details================================
+
+Condition Coverage for instance /iDUT/iBUZZ --
+
+  File /userspace/qzeng48/ece551/Newtb/piezo_drv.sv
+----------------Focused Condition View-------------------
+Line       54 Item    1  (state == PLAY_FAST)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       58 Item    1  (state == PLAY_LOW)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       125 Item    1  (too_fast || ~periodic_request)
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       139 Item    1  (~playing || (state != next_state))
+Condition totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Condition View-------------------
+Line       155 Item    1  (tone_count == tone_last)
+Condition totals: 1 of 1 input term covered = 100.00%
+
+
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                     14        14         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT/iBUZZ --
+
+  File /userspace/qzeng48/ece551/Newtb/piezo_drv.sv
+----------------Focused Expression View-----------------
+Line       47 Item    1  (en_steer || batt_low)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       48 Item    1  (repeat_count == 2343749)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       49 Item    1  ((state == IDLE) && ((next_state == PLAY_NORMAL) || (next_state == PLAY_LOW)))
+Expression totals: 3 of 3 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       52 Item    1  (state != IDLE)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       53 Item    1  (note_count == note_last)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       55 Item    1  (note_done && (note_idx == final_idx))
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       164 Item    1  (playing && tone)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+----------------Focused Expression View-----------------
+Line       165 Item    1  (playing && ~tone)
+Expression totals: 2 of 2 input terms covered = 100.00%
+
+
+FSM Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    FSM States                       4         4         0   100.00%
+    FSM Transitions                  8         5         3    62.50%
+
+================================FSM Details================================
+
+FSM Coverage for instance /iDUT/iBUZZ --
+
+FSM_ID: state
+    Current State Object : state
+    ----------------------
+    State Value MapInfo :
+    ---------------------
+Line          State Name               Value
+----          ----------               -----
+  97                IDLE                   0
+ 105         PLAY_NORMAL                   1
+ 105            PLAY_LOW                   2
+ 109           PLAY_FAST                   3
+    Covered States :
+    ----------------
+                   State           Hit_count
+                   -----           ---------
+                    IDLE                  34          
+             PLAY_NORMAL                  16          
+                PLAY_LOW                  10          
+               PLAY_FAST                   2          
+    Covered Transitions :
+    ---------------------
+Line            Trans_ID           Hit_count          Transition          
+----            --------           ---------          ----------          
+ 102                   0                   8          IDLE -> PLAY_NORMAL           
+ 100                   1                   5          IDLE -> PLAY_LOW              
+  92                   2                   1          IDLE -> PLAY_FAST             
+ 107                   3                   8          PLAY_NORMAL -> IDLE           
+ 107                   5                   5          PLAY_LOW -> IDLE              
+    Uncovered Transitions :
+    -----------------------
+Line            Trans_ID          Transition          
+----            --------          ----------          
+  92                   4          PLAY_NORMAL -> PLAY_FAST
+  92                   6          PLAY_LOW -> PLAY_FAST
+ 109                   7          PLAY_FAST -> IDLE   
+
+
+    Summary                       Bins      Hits    Misses  Coverage
+    -------                       ----      ----    ------  --------
+        FSM States                   4         4         0   100.00%
+        FSM Transitions              8         5         3    62.50%
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                      57        57         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iBUZZ --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/piezo_drv.sv
+    47              1                         21     
+    48              1                   13484766     
+    49              1                         58     
+    52              1                         29     
+    53              1                   11880981     
+    54              1                         29     
+    55              1                        164     
+    58              1                        102     
+    60              1                         90     
+    63              1                         20     
+    64              1                         20     
+    67              1                         20     
+    68              1                         20     
+    71              1                          7     
+    72              1                          7     
+    75              1                          7     
+    76              1                          7     
+    79              1                         11     
+    80              1                         11     
+    83              1                         25     
+    84              1                         25     
+    89              1                         84     
+    90              1                         84     
+    92              1                         26     
+    94              1                         16     
+    100             1                          5     
+    102             1                          8     
+    107             1                          7     
+    109             1                          2     
+    114             1                         62     
+    116             1                          8     
+    118             1                         54     
+    122             1                   13484780     
+    124             1                          8     
+    126             1                         18     
+    128             1                         13     
+    130             1                   13484741     
+    133             1                   11880977     
+    135             1                          8     
+    136             1                          8     
+    137             1                          8     
+    138             1                          8     
+    140             1                         40     
+    141             1                         40     
+    142             1                         40     
+    143             1                         40     
+    146             1                         12     
+    148             1                         61     
+    150             1                         73     
+    151             1                         73     
+    152             1                         73     
+    154             1                   11880856     
+    156             1                      73548     
+    157             1                      73548     
+    159             1                   11807308     
+    164             1                      73608     
+    165             1                      73608     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        192       155        37    80.72%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iBUZZ --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                      final_idx[0]           1           0                               50.00 
+                                      final_idx[1]           0           1                               50.00 
+                                      final_idx[2]           1           0                               50.00 
+                                   note_last[0-15]           0           0                                0.00 
+                                      tone_last[4]           0           0                                0.00 
+
+Total Node Count     =        100 
+Toggled Node Count   =         80 
+Untoggled Node Count =         20 
+
+Toggle Coverage      =      80.72% (155 of 192 bins)
+
+=================================================================================
+=== Instance: /iDUT/iRST
+=== Design Unit: work.rst_synch
+=================================================================================
+Branch Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Branches                         2         2         0   100.00%
+
+================================Branch Details================================
+
+Branch Coverage for instance /iDUT/iRST
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/rst_synch.sv
+------------------------------------IF Branch------------------------------------
+    13                                        16     Count coming in to IF
+    13              1                          8     
+    16              1                          8     
+Branch totals: 2 hits of 2 branches = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       5         5         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT/iRST --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/rst_synch.sv
+    12              1                         16     
+    14              1                          8     
+    15              1                          8     
+    17              1                          8     
+    18              1                          8     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                          4         4         0   100.00%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT/iRST --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+
+Total Node Count     =          2 
+Toggled Node Count   =          2 
+Untoggled Node Count =          0 
+
+Toggle Coverage      =     100.00% (4 of 4 bins)
+
+=================================================================================
+=== Instance: /iDUT
+=== Design Unit: work.Segway
+=================================================================================
+Expression Coverage:
+    Enabled Coverage              Bins   Covered    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Expressions                      1         1         0   100.00%
+
+================================Expression Details================================
+
+Expression Coverage for instance /iDUT --
+
+  File /userspace/qzeng48/ece551/Newtb/Segway.sv
+----------------Focused Expression View-----------------
+Line       89 Item    1  (batt < 2048)
+Expression totals: 1 of 1 input term covered = 100.00%
+
+
+Statement Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Statements                       1         1         0   100.00%
+
+================================Statement Details================================
+
+Statement Coverage for instance /iDUT --
+
+    Line         Item                      Count     Source 
+    ----         ----                      -----     ------ 
+  File /userspace/qzeng48/ece551/Newtb/Segway.sv
+    89              1                         11     
+Toggle Coverage:
+    Enabled Coverage              Bins      Hits    Misses  Coverage
+    ----------------              ----      ----    ------  --------
+    Toggles                        268       227        41    84.70%
+
+================================Toggle Details================================
+
+Toggle Coverage for instance /iDUT --
+
+                                              Node      1H->0L      0L->1H                          "Coverage"
+                                              ---------------------------------------------------------------
+                                         batt[0-9]           0           0                                0.00 
+                                       lft_ld[0-1]           0           0                                0.00 
+                                         lft_ld[4]           0           0                                0.00 
+                                         lft_ld[7]           0           0                                0.00 
+                                        lft_ld[10]           0           0                                0.00 
+                                           lft_rev           0           0                                0.00 
+                                         norm_mode           0           0                                0.00 
+                                        rght_ld[7]           0           0                                0.00 
+                                       rght_ld[10]           0           0                                0.00 
+                                          rght_rev           0           0                                0.00 
+                                          too_fast           0           1                               50.00 
+
+Total Node Count     =        134 
+Toggled Node Count   =        113 
+Untoggled Node Count =         21 
+
+Toggle Coverage      =      84.70% (227 of 268 bins)
+
+
+Total Coverage By Instance (filtered view): 88.89%
+
