@@ -21,6 +21,11 @@ logic [7:0] ss_tmr_pipe;
 logic [11:0] steer_pot_pipe;
 logic en_steer_pipe;
 
+// Match the extra cycle introduced by the P2 PID pipeline.
+logic [7:0] ss_tmr_align;
+logic [11:0] steer_pot_align;
+logic en_steer_align;
+
 wire signed [11:0] lft_spd_math, rght_spd_math;
 wire too_fast_math;
 logic signed [11:0] lft_spd_pipe, rght_spd_pipe;
@@ -38,6 +43,23 @@ PID #(.fast_sim(fast_sim)) iPID (
     .ss_tmr(ss_tmr)
 );
 
+// P2: align sideband signals with the pipelined PID output.
+always_ff @(posedge clk or negedge rst_n) begin
+    if (!rst_n) begin
+        ss_tmr_align    <= 8'd0;
+        steer_pot_align <= 12'h7FF;
+        en_steer_align  <= 1'b0;
+    end else if (!pwr_up) begin
+        ss_tmr_align    <= 8'd0;
+        steer_pot_align <= 12'h7FF;
+        en_steer_align  <= 1'b0;
+    end else begin
+        ss_tmr_align    <= ss_tmr;
+        steer_pot_align <= steer_pot;
+        en_steer_align  <= en_steer;
+    end
+end
+
 // Pipeline Optimization for SegwayMath inputs.
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
@@ -52,9 +74,9 @@ always_ff @(posedge clk or negedge rst_n) begin
         en_steer_pipe  <= 1'b0;
     end else begin
         PID_cntrl_pipe <= PID_cntrl;
-        ss_tmr_pipe    <= ss_tmr;
-        steer_pot_pipe <= steer_pot;
-        en_steer_pipe  <= en_steer;
+        ss_tmr_pipe    <= ss_tmr_align;
+        steer_pot_pipe <= steer_pot_align;
+        en_steer_pipe  <= en_steer_align;
     end
 end
 

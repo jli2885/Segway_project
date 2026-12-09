@@ -19,6 +19,13 @@ module PID#(
     logic signed [14:0] I_term;
     logic signed [14:0] P_term;
     logic signed [9:0] ptch_err_sat;
+
+    // P2: register the common error and the P/D terms before
+    // the integrator update and PID summation.
+    logic signed [9:0] ptch_err_sat_q;
+    logic signed [14:0] P_term_q;
+    logic signed [12:0] D_term_q;
+    logic vld_q;
     logic signed [15:0] sum;
 
     logic signed [15:0] D_ext;
@@ -43,15 +50,32 @@ module PID#(
     assign ptch_err_sat = (!ptch[15] && |ptch[14:9]) ? 10'h1FF :(ptch[15] && !(&ptch[14:9])) ? 10'h200 :ptch[9:0];
     assign P_term = ptch_err_sat*P_COEFF;
 
-    assign ptch_err_sat18 = {{8{ptch_err_sat[9]}},ptch_err_sat};
+    // Capture the error and its corresponding valid on the same edge.
+    // Keep rider_off as an immediate synchronous clear of the integrator;
+    // also discard pending updates sampled while the rider is off.
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            ptch_err_sat_q <= 10'sd0;
+            P_term_q       <= 15'sd0;
+            D_term_q       <= 13'sd0;
+            vld_q          <= 1'b0;
+        end else begin
+            ptch_err_sat_q <= ptch_err_sat;
+            P_term_q       <= P_term;
+            D_term_q       <= D_term;
+            vld_q          <= vld && !rider_off;
+        end
+    end
+
+    assign ptch_err_sat18 = {{8{ptch_err_sat_q[9]}},ptch_err_sat_q};
     assign SUM = ptch_err_sat18+integrator;
     assign ov = (ptch_err_sat18[17]&integrator[17]&~SUM[17])|(~ptch_err_sat18[17]&~integrator[17]&SUM[17]);
 
     // assign mux1 = ((~ov)&vld) ? SUM : integrator;
     // assign pre_integrator = rider_off ? 18'd0 : mux1;
     // Logic Optimization: Elimination (Flattening)
-    assign update_en = !rider_off && vld && !ov;
-    assign retain_en = !rider_off && (!vld || ov);
+    assign update_en = !rider_off && vld_q && !ov;
+    assign retain_en = !rider_off && (!vld_q || ov);
 
     assign pre_integrator =
         (SUM        & {18{update_en}}) |
@@ -93,9 +117,9 @@ module PID#(
 
     assign ss_tmr = long_tmr[26:19];
 
-    assign D_ext = {{3{D_term[12]}},D_term};
+    assign D_ext = {{3{D_term_q[12]}},D_term_q};
     assign I_ext = {{1{I_term[14]}},I_term};
-    assign P_ext = {{1{P_term[14]}},P_term};
+    assign P_ext = {{1{P_term_q[14]}},P_term_q};
 
     assign sum = D_ext+I_ext+P_ext;
     assign PID_cntrl = (!sum[15] && |sum[14:11]) ? 12'h7FF :(sum[15] && !(&sum[14:11])) ? 12'h800 :sum[11:0];
