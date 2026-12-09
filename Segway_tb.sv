@@ -18,7 +18,7 @@ reg signed [15:0] rider_lean;
 reg [11:0] ld_cell_lft, ld_cell_rght,steerPot,batt;  // ADC model inputs.
 reg OVR_I_lft, OVR_I_rght;
 
-
+localparam fast_sim = 1;
 
 // Use the motor PWM to model motion and send back inertial sensor data.
 SegwayModel iPHYS(.clk(clk),.RST_n(RST_n),.SS_n(SS_n),.SCLK(SCLK),
@@ -425,6 +425,64 @@ initial begin
     if (selected == 0 || selected == 3) test_motor_safety();
   end
   $display("PASS selected vehicle tests");
+
+  //test low batt and too fast
+  //rst
+  clk = 0;
+  RST_n = 0;
+  cmd = 0;
+  send_cmd = 0;
+  rider_lean = 0;
+  ld_cell_lft = 0;
+  ld_cell_rght = 0;
+  steerPot = 12'h800;
+  batt = 12'hc00;
+  OVR_I_lft = 0;
+  OVR_I_rght = 0;
+  
+  repeat(10) @(negedge clk);
+  #1;
+  RST_n = 1;
+
+  repeat(1000000) @(negedge clk);
+
+  //test 1 low battery
+  batt = 12'h400;
+
+  repeat(1000000)@(negedge clk);
+
+  if(iDUT.batt_low !== 1'b1)begin
+	  $display("ERROR");
+	  $stop;
+  end else
+    $display("PASS: low battery piezo");
+
+  //test 2 too fast
+  batt = 12'hc00;
+
+  ld_cell_lft = 12'h800;
+  ld_cell_rght = 12'h800;//stand
+  steerPot = 12'h800;//no turn
+
+  repeat(1000000)@(negedge clk);
+
+  send_command(8'h47);
+
+  repeat(fast_sim ? 600000 : 1350000000)@(negedge clk);
+
+  rider_lean = 16'sh1FFF;
+
+  force iDUT.iBAL.PID_cntrl = 12'sd2000;
+
+  repeat(5000000)@(negedge clk);
+
+  if(iDUT.too_fast !== 1'b1)begin
+	  $display("ERROR");
+	  $stop;
+  end else
+    $display("PASS: too fast piezo");
+
+  release iDUT.iBAL.PID_cntrl;
   $finish;
 end
 
