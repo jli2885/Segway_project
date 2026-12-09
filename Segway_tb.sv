@@ -102,16 +102,6 @@ task automatic measure_drive(output int left_net, right_net);
   end
 endtask
 
-// Check the drive difference between the two wheels.
-task automatic expect_turn(input bit turning, input string step_name);
-  int left_net, right_net;
-  measure_drive(left_net, right_net);
-  // The knob is set high, so a turn should give more drive on the left.
-  check(turning ? (left_net > right_net) : (left_net == right_net),
-        $sformatf("%s: PWM net drive left=%0d right=%0d",
-                  step_name, left_net, right_net));
-endtask
-
 // Test startup, a stop that waits for the rider, and canceling that stop.
 task automatic test_power_lifecycle();
   int left_net, right_net;
@@ -165,6 +155,7 @@ endtask
 // Check when the rider can steer and what the motor outputs do.
 task automatic test_steering_interlock();
   int qualify_clocks;
+  int left_net, right_net;
   // Match the steering wait to the DUT's simulation mode.
   qualify_clocks = iDUT.fast_sim ? 32_768 : 67_108_864;
 
@@ -173,40 +164,61 @@ task automatic test_steering_interlock();
   // Keep the knob turned so a change in steering shows up in the PWM.
   steerPot = 12'hE00;
   apply_loads(0, 0);
-  expect_turn(0, "An empty platform must ignore the steering knob");
+  measure_drive(left_net, right_net);
+  check(left_net == right_net,
+        $sformatf("An empty platform must ignore the steering knob: PWM net drive left=%0d right=%0d",
+                  left_net, right_net));
 
   // Keep the left load at 620. A right load of 371 blocks steering.
   // A right load of 372 meets the 1/4 limit and starts the wait.
   apply_loads(12'd620, 12'd371);
   wait_for_steering(qualify_clocks, 0);
   check(iDUT.rider_off === 1'b0, "An uneven rider must still be detected");
-  expect_turn(0, "An uneven rider must not be able to start steering");
+  measure_drive(left_net, right_net);
+  check(left_net == right_net,
+        $sformatf("An uneven rider must not be able to start steering: PWM net drive left=%0d right=%0d",
+                  left_net, right_net));
 
   apply_loads(12'd620, 12'd372);
   wait_for_steering(qualify_clocks, 1);
-  expect_turn(1, "A balanced rider must be able to steer after the full delay");
+  measure_drive(left_net, right_net);
+  check(left_net > right_net,
+        $sformatf("A balanced rider must be able to steer after the full delay: PWM net drive left=%0d right=%0d",
+                  left_net, right_net));
 
   // While steering, right load 20 is at the 15/16 limit.
   // At 19, steering turns off while the rider is still on.
   apply_loads(12'd620, 12'd20);
-  expect_turn(1, "The vehicle must retain steering at the exit threshold");
+  measure_drive(left_net, right_net);
+  check(left_net > right_net,
+        $sformatf("The vehicle must retain steering at the exit threshold: PWM net drive left=%0d right=%0d",
+                  left_net, right_net));
   apply_loads(12'd620, 12'd19);
   repeat (2) @(negedge clk);
   check({iDUT.rider_off, iDUT.en_steer} === 2'b00,
         "Severe imbalance must block steering while still detecting the rider");
-  expect_turn(0, "Severe imbalance must remove the wheel drive difference");
+  measure_drive(left_net, right_net);
+  check(left_net == right_net,
+        $sformatf("Severe imbalance must remove the wheel drive difference: PWM net drive left=%0d right=%0d",
+                  left_net, right_net));
 
   // Bring the rider back into balance and check the full wait again.
   apply_loads(12'd620, 12'd372);
   wait_for_steering(qualify_clocks, 1);
-  expect_turn(1, "Steering must return after a new full interval");
+  measure_drive(left_net, right_net);
+  check(left_net > right_net,
+        $sformatf("Steering must return after a new full interval: PWM net drive left=%0d right=%0d",
+                  left_net, right_net));
 
   // Stepping off turns steering off. Power stays on until S is sent.
   apply_loads(0, 0);
   repeat (2) @(negedge clk);
   check({iDUT.rider_off, iDUT.en_steer, iDUT.pwr_up} === 3'b101,
         "Stepping off without a stop request must disable steering and retain power");
-  expect_turn(0, "Stepping off must remove the wheel drive difference");
+  measure_drive(left_net, right_net);
+  check(left_net == right_net,
+        $sformatf("Stepping off must remove the wheel drive difference: PWM net drive left=%0d right=%0d",
+                  left_net, right_net));
   send_command(STOP);
   check(iDUT.pwr_up === 1'b0, "The empty vehicle must accept the final stop");
   $display("PASS vehicle steering interlock (%0d-clock qualification)", qualify_clocks);
