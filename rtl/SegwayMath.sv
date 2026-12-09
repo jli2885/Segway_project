@@ -63,7 +63,6 @@ module SegwayMath (
 
 
     // Pipeline register 1: separate the partial multipliers from the sum.
-    // Delay steering and its enable by the same cycle.
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             mult_hi_pipe <= 16'sd0;
@@ -87,8 +86,6 @@ module SegwayMath (
     assign mult_sum = mult_hi_pipe + mult_lo_pipe;
     assign PID_ss = mult_sum >>> 4;
 
-    // Merge partial-product addition and torque calculation into one stage.
-    // Steering and PID still originate from the same pipeline edge.
     assign PID_ss_ext = {PID_ss[11], PID_ss};
     assign steer_active = en_steer_partial_pipe ? $signed({{3{steer_partial_pipe[9]}}, steer_partial_pipe}) : 13'sd0;
     assign lft_torque = PID_ss_ext + steer_active;

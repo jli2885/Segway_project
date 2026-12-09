@@ -41,7 +41,6 @@ PID #(.fast_sim(fast_sim)) iPID (
     .ss_tmr(ss_tmr)
 );
 
-// P2: align sideband signals with the pipelined PID output.
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         ss_tmr_align    <= 8'd0;
