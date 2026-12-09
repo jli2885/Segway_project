@@ -212,6 +212,171 @@ task automatic test_steering_interlock();
   $display("PASS vehicle steering interlock (%0d-clock qualification)", qualify_clocks);
 endtask
 
+bit safety_monitor_ready = 0;
+
+// Check that both motor bridges resume PWM activity.
+task automatic expect_pwm_recovery();
+  bit left_active, right_active;
+  left_active = 0;
+  right_active = 0;
+  repeat (PWM_PERIOD) @(negedge clk);
+  repeat (2 * PWM_PERIOD) begin
+    @(negedge clk);
+    left_active |= (PWM1_lft === 1'b1 || PWM2_lft === 1'b1);
+    right_active |= (PWM1_rght === 1'b1 || PWM2_rght === 1'b1);
+  end
+  check(left_active && right_active, "Both motor bridges must resume PWM");
+endtask
+
+// Verify temporary protection, latched shutdown, and reset recovery.
+task automatic test_motor_safety();
+  bit protection_seen;
+  $display("Starting motor safety test");
+  rider_lean = 0;
+  steerPot = 12'h7FF;
+  OVR_I_lft = 0;
+  OVR_I_rght = 0;
+  apply_loads(0, 0);
+  send_command(GO);
+  check(iDUT.pwr_up === 1'b1, "Vehicle must be powered for motor safety test");
+  expect_pwm_recovery();
+  safety_monitor_ready = 1;
+
+  // Inject a temporary fault on each motor independently.
+  for (int motor = 0; motor < 2; motor++) begin
+    @(negedge clk);
+    OVR_I_lft = (motor == 0);
+    OVR_I_rght = (motor == 1);
+    // Allow one PWM period for blanking and synchronization.
+    repeat (PWM_PERIOD) @(negedge clk);
+    protection_seen = 0;
+    repeat (PWM_PERIOD) begin
+      @(negedge clk);
+      // The synchronized fault may briefly clear during PWM blanking.
+      // Whenever protection is active, all four outputs must be low.
+      if (iDUT.iDRV.OVR_I_ff2 || !iDUT.iDRV.OVR_I_inc_blank_n) begin
+        protection_seen = 1;
+        check({PWM1_lft, PWM2_lft, PWM1_rght, PWM2_rght} === 4'b0000,
+              "Temporary protection must disable both bridges");
+      end
+    end
+    check(protection_seen,
+          "Temporary overcurrent must activate protection");
+    OVR_I_lft = 0;
+    OVR_I_rght = 0;
+    expect_pwm_recovery();
+    check(iDUT.iDRV.OVR_I_shtdwn === 1'b0,
+          "Temporary fault must not latch shutdown");
+  end
+  $display("PASS temporary overcurrent protection and recovery");
+
+  // Repeated faults must accumulate despite periodic counter decay.
+  for (int fault = 0; fault < 64; fault++) begin
+    OVR_I_lft = 1;
+    repeat (PWM_PERIOD) @(negedge clk);
+    OVR_I_lft = 0;
+    repeat (PWM_PERIOD) @(negedge clk);
+    if (iDUT.iDRV.OVR_I_shtdwn === 1'b1) break;
+  end
+  check(iDUT.iDRV.OVR_I_shtdwn === 1'b1,
+        "Repeated overcurrent must latch shutdown");
+  OVR_I_lft = 0;
+  OVR_I_rght = 0;
+  repeat (4 * PWM_PERIOD) begin
+    @(negedge clk);
+    check(iDUT.iDRV.OVR_I_shtdwn === 1'b1 &&
+          {PWM1_lft, PWM2_lft, PWM1_rght, PWM2_rght} === 4'b0000,
+          "Shutdown must persist after fault removal");
+  end
+  $display("PASS persistent overcurrent shutdown");
+
+  @(negedge clk);
+  safety_monitor_ready = 0;
+  RST_n = 0;
+  repeat (8) @(posedge clk);
+  #1 RST_n = 1;
+  repeat (4) @(negedge clk);
+  check(rst_n === 1'b1 && iDUT.rst_n === 1'b1, "Reset did not release");
+  check(iDUT.iDRV.OVR_I_shtdwn === 1'b0, "Reset must clear shutdown");
+  send_command(GO);
+  check(iDUT.pwr_up === 1'b1, "Vehicle must restart after reset");
+  expect_pwm_recovery();
+  apply_loads(0, 0);
+  send_command(STOP);
+  check(iDUT.pwr_up === 1'b0, "Vehicle must stop after safety test");
+  safety_monitor_ready = 1;
+  $display("PASS motor safety and reset recovery");
+endtask
+
+// Check complementary PWM outputs throughout normal simulation.
+always @(negedge clk) begin
+  if (iDUT.rst_n === 1'b1 && safety_monitor_ready) begin
+    check(!(PWM1_lft && PWM2_lft), "Left motor PWM overlap detected");
+    check(!(PWM1_rght && PWM2_rght), "Right motor PWM overlap detected");
+  end
+end
+
+// Verify simultaneous common-mode and differential PWM response.
+// Thresholds are provisional model-unit acceptance criteria.
+localparam int MOTION_CYCLES = 1_000_000;
+localparam int ANGLE_TOL = 384;
+localparam int DRIVE_TOL = 8;
+
+task automatic combined_phase(input int lean_sign, turn_sign);
+  int l, r, angle, peak, final_peak, hits;
+  peak = 0; final_peak = 0; hits = 0;
+  for (int k = 0; k < MOTION_CYCLES/(3*PWM_PERIOD); k++) begin
+    measure_drive(l,r);
+    check(iDUT.en_steer === 1'b1, "Steering lost during combined motion");
+    check(!$isunknown(iPHYS.theta_platform), "Unknown platform angle");
+    angle = int'($signed(iPHYS.theta_platform));
+    if (angle < 0) angle = -angle;
+    if (angle > peak) peak = angle;
+    if (k >= MOTION_CYCLES/(3*PWM_PERIOD)-8 && angle > final_peak)
+      final_peak = angle;
+    if (lean_sign*(l+r) > DRIVE_TOL && turn_sign*(l-r) > DRIVE_TOL)
+      hits++;
+  end
+  check(hits > 0, "No simultaneous balance and steering PWM response");
+  check(final_peak <= ANGLE_TOL, "Platform did not settle during steering");
+  $display("Combined motion lean=%0d turn=%0d hits=%0d peak=%0d final=%0d",
+           lean_sign,turn_sign,hits,peak,final_peak);
+endtask
+
+task automatic test_combined_motion();
+  int l,r,angle;
+  steerPot = 12'h7FF;
+  rider_lean = 0;
+  send_command(GO);
+  apply_loads(12'd620,12'd620);
+  for (int k=0; k < (iDUT.fast_sim ? 32_768 : 67_108_864)+ADC_TIMEOUT; k++) begin
+    @(negedge clk);
+    if (iDUT.en_steer === 1'b1) break;
+  end
+  check(iDUT.en_steer === 1'b1, "Combined motion steering qualification timed out");
+  for (int a=0; a<2; a++) begin
+    for (int b=0; b<2; b++) begin
+      steerPot = b==0 ? 12'hE00 : 12'h200;
+      apply_loads(12'd620,12'd620);
+      rider_lean = a==0 ? 16'sh0400 : -16'sh0400;
+      combined_phase(a==0 ? 1 : -1,b==0 ? 1 : -1);
+      rider_lean = 0;
+      steerPot = 12'h7FF;
+      apply_loads(12'd620,12'd620);
+      repeat (MOTION_CYCLES) @(negedge clk);
+      measure_drive(l,r);
+      check(!$isunknown(iPHYS.theta_platform), "Unknown recovery angle");
+      angle = int'($signed(iPHYS.theta_platform));
+      check(angle >= -ANGLE_TOL && angle <= ANGLE_TOL, "Platform recovery failed");
+      check(l-r >= -DRIVE_TOL && l-r <= DRIVE_TOL, "Steering recovery failed");
+    end
+  end
+  apply_loads(0,0);
+  send_command(STOP);
+  check(iDUT.pwr_up === 1'b0, "Combined motion final stop failed");
+  $display("PASS combined balancing and steering");
+endtask
+
 // Start with an empty platform, a centered knob, and no faults.
 initial begin
   clk = 0;
@@ -235,9 +400,19 @@ initial begin
         "The vehicle must start off with an empty platform and steering disabled");
 
   // Run the startup and stop test first, then test steering.
-  test_power_lifecycle();
-  test_steering_interlock();
-  $display("PASS vehicle startup, shutdown, and steering interlock");
+  begin : select_tests
+    int selected;
+    selected = 0;
+    if ($value$plusargs("TEST=%d",selected)) begin end
+    check(selected >= 0 && selected <= 4, "Invalid TEST selection");
+    repeat (2*PWM_PERIOD) @(negedge clk);
+    safety_monitor_ready = 1;
+    if (selected == 0 || selected == 1) test_power_lifecycle();
+    if (selected == 0 || selected == 2) test_steering_interlock();
+    if (selected == 0 || selected == 4) test_combined_motion();
+    if (selected == 0 || selected == 3) test_motor_safety();
+  end
+  $display("PASS selected vehicle tests");
   $finish;
 end
 

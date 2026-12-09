@@ -67,7 +67,7 @@ integer steer_min = 8;
 integer selected = 0;
 integer pwm_violations = 0;
 bit monitor_enabled = 0;
-localparam integer NUM_TESTS = 14;
+localparam integer NUM_TESTS = 15;
 localparam integer RESET_CYCLES = 32;
 integer adc_vld_count, adc_frames, inert_frames, int_edges;
 // Set these from the original module specifications, not observed DUT behavior.
@@ -614,6 +614,90 @@ task automatic test_overcurrent(input bit right_side);
 endtask
 
 
+// Test 15: simultaneous balance and steering, four independent scenarios.
+// Use the existing suite's polarity and convergence settings.
+task automatic combined_case(input logic signed [15:0] lean,
+                             input logic [11:0] pot);
+  bit ok, known, steer_ok, active_seen, pwm_known;
+  integer k, n, l, r, common_sum, delta, expected_sign;
+  integer peak, final_max, angle, pwm_l, pwm_r;
+  integer common_hits, simultaneous_hits;
+  $display("  Combined case: lean=%0d pot=%h", $signed(lean), pot);
+  start_rider(ok); if (!ok) return;
+  cycles(ADC_TIMEOUT);
+  check(iDUT.en_steer === 1'b1,"combined: steering enabled");
+  if (iDUT.en_steer !== 1'b1) return;
+  check(!$isunknown(iPHYS.theta_platform) && theta_abs() <= theta_tol,
+        "combined: initially balanced");
+
+  // Establish steering before applying lean so ADC latency cannot mask overlap.
+  steerPot = pot;
+  wait_adc(ok); if (!ok) return;
+  cycles(50000);
+  expected_sign = (pot == 12'hE00) ? high_pot_sign : -high_pot_sign;
+  rider_lean = lean;
+  n = RESPONSE_CYCLES / 100;
+  peak=0; final_max=0; known=1; steer_ok=1; active_seen=0;
+  common_hits=0; simultaneous_hits=0;
+  if ($isunknown(iPHYS.theta_platform)) known=0;
+  else peak=theta_abs();
+  for (k=0; k<n; k++) begin
+    cycles(100);
+    if ($isunknown({iDUT.lft_spd,iDUT.rght_spd,iPHYS.theta_platform}))
+      known=0;
+    else begin
+      l=$signed(iDUT.lft_spd); r=$signed(iDUT.rght_spd);
+      common_sum=l+r; delta=l-r;
+      // Do not demand a fixed common-mode sign on every PID sample.
+      if ((lean>0 && common_sum>steer_min) ||
+          (lean<0 && common_sum< -steer_min)) begin
+        common_hits++;
+        if (expected_sign*delta >= steer_min) simultaneous_hits++;
+      end
+      if (expected_sign*delta >= steer_min) active_seen=1;
+      // Allow zero differential under saturation, but not reversed steering.
+      if (expected_sign*delta < -steer_min) steer_ok=0;
+      angle=theta_abs();
+      if (angle>peak) peak=angle;
+      if (k>=n-settle_window/100 && angle>final_max) final_max=angle;
+    end
+    if ({iDUT.pwr_up,iDUT.rider_off,iDUT.en_steer} !== 3'b101)
+      steer_ok=0;
+  end
+  check(known,"combined: motor commands and platform angle known");
+  check(steer_ok,"combined: steering polarity and rider interlock maintained");
+  check(common_hits>0,"combined: common drive responds to lean");
+  check(active_seen && simultaneous_hits>0,
+        "combined: expected common and differential drive coexist");
+  $display("  combined: common_hits=%0d simultaneous_hits=%0d peak=%0d final_max=%0d",
+           common_hits,simultaneous_hits,peak,final_max);
+  if (known) check_convergence(peak,final_max,"Combined lean and steering");
+  pwm_measure(pwm_l,pwm_r,pwm_known);
+  check(pwm_known,"combined: PWM outputs known and non-overlapping");
+  $display("  combined net PWM: L=%0d R=%0d",pwm_l,pwm_r);
+
+  // Remove both inputs and reuse the existing recovery criteria.
+  rider_lean=0; steerPot=steer_center;
+  wait_adc(ok); if (!ok) return;
+  monitor_theta_phase("Combined recovery",1'b0);
+  check(!$isunknown({iDUT.lft_spd,iDUT.rght_spd}) &&
+        speed_delta()>= -steer_min && speed_delta()<=steer_min,
+        "combined: centered steering restores near-zero differential");
+  check({iDUT.pwr_up,iDUT.rider_off,iDUT.en_steer} === 3'b101,
+        "combined: system remains enabled after recovery");
+endtask
+
+task automatic test_combined_motion();
+  if (high_pot_sign == 0) begin
+    inconclusive("Specify steering polarity before combined motion test");
+    return;
+  end
+  combined_case(16'sh0400,12'hE00);
+  combined_case(16'sh0400,12'h200);
+  combined_case(-16'sh0400,12'hE00);
+  combined_case(-16'sh0400,12'h200);
+endtask
+
 task automatic run_case(input integer id, input string name);
   if (selected != 0 && selected != id) return;
   monitor_enabled=0; pwm_violations=0;
@@ -634,6 +718,7 @@ task automatic run_case(input integer id, input string name);
     12: test_overspeed();
     13: test_overcurrent(0);
     14: test_overcurrent(1);
+    15: test_combined_motion();
   endcase
   monitor_enabled=0;
   check(pwm_violations==0,$sformatf("continuous PWM known/non-overlap: %0d violating samples",pwm_violations));
@@ -679,6 +764,7 @@ initial begin : main_test
     run_case(12,"Overspeed");
     run_case(13,"Left overcurrent");
     run_case(14,"Right overcurrent");
+    run_case(15,"Combined balancing and steering");
     $display("\nSUMMARY: RUN=%0d PASS=%0d FAIL=%0d INCONCLUSIVE=%0d",run_count,passed,failures,skips);
     if (failures != 0 || skips != 0 || run_count == 0)
       $fatal(1,"TEST SUITE NOT FULLY PASSED");
