@@ -13,12 +13,19 @@ module PID#(
     input logic pwr_up,
     output logic [7:0] ss_tmr
 );
+    localparam signed[4:0] P_COEFF=5'h09;
 
     logic signed [12:0] D_term;
     logic signed [14:0] I_term;
     logic signed [14:0] P_term;
     logic signed [9:0] ptch_err_sat;
-    localparam signed[4:0] P_COEFF=5'h09;
+
+    // P2: register the common error and the P/D terms before
+    // the integrator update and PID summation.
+    logic signed [9:0] ptch_err_sat_q;
+    logic signed [14:0] P_term_q;
+    logic signed [12:0] D_term_q;
+    logic vld_q;
     logic signed [15:0] sum;
 
     logic signed [15:0] D_ext;
@@ -28,13 +35,11 @@ module PID#(
     logic signed [17:0] integrator;
     logic signed [17:0] ptch_err_sat18;
     logic signed [17:0] SUM;
-    // Carry-select implementation of the original 18-bit sum.
-    logic [9:0] sum_low;
-    logic [8:0] sum_high_0;
-    logic [8:0] sum_high_1;
     logic signed [17:0] pre_integrator;
     logic ov;
-    logic signed [17:0] mux1;
+    // logic signed [17:0] mux1;
+    logic update_en;
+    logic retain_en;
 
     logic [26:0] long_tmr;
     logic [26:0] mux2;
@@ -42,20 +47,39 @@ module PID#(
 
     assign D_term = -(ptch_rt>>>6);
 
-    assign ptch_err_sat = (!ptch[15] && |ptch[14:9]) ? 12'h1FF :(ptch[15] && !(&ptch[14:9])) ? 12'h200 :ptch[9:0];
+    assign ptch_err_sat = (!ptch[15] && |ptch[14:9]) ? 10'h1FF :(ptch[15] && !(&ptch[14:9])) ? 10'h200 :ptch[9:0];
     assign P_term = ptch_err_sat*P_COEFF;
 
-    assign ptch_err_sat18 = {{8{ptch_err_sat[9]}},ptch_err_sat};
-    // Compute the upper half for both possible lower-half carry values.
-    assign sum_low = {1'b0, ptch_err_sat18[8:0]}
-                   + {1'b0, integrator[8:0]};
-    assign sum_high_0 = ptch_err_sat18[17:9] + integrator[17:9];
-    assign sum_high_1 = ptch_err_sat18[17:9] + integrator[17:9] + 9'd1;
-    assign SUM = {sum_low[9] ? sum_high_1 : sum_high_0, sum_low[8:0]};
+    // Capture the error and its corresponding valid on the same edge.
+    // Keep rider_off as an immediate synchronous clear of the integrator;
+    // also discard pending updates sampled while the rider is off.
+    always_ff @(posedge clk or negedge rst_n) begin
+        if (!rst_n) begin
+            ptch_err_sat_q <= 10'sd0;
+            P_term_q       <= 15'sd0;
+            D_term_q       <= 13'sd0;
+            vld_q          <= 1'b0;
+        end else begin
+            ptch_err_sat_q <= ptch_err_sat;
+            P_term_q       <= P_term;
+            D_term_q       <= D_term;
+            vld_q          <= vld && !rider_off;
+        end
+    end
+
+    assign ptch_err_sat18 = {{8{ptch_err_sat_q[9]}},ptch_err_sat_q};
+    assign SUM = ptch_err_sat18+integrator;
     assign ov = (ptch_err_sat18[17]&integrator[17]&~SUM[17])|(~ptch_err_sat18[17]&~integrator[17]&SUM[17]);
 
-    assign mux1 = ((~ov)&vld) ? SUM : integrator;
-    assign pre_integrator = rider_off ? 18'd0 : mux1;
+    // assign mux1 = ((~ov)&vld) ? SUM : integrator;
+    // assign pre_integrator = rider_off ? 18'd0 : mux1;
+    // Logic Optimization: Elimination (Flattening)
+    assign update_en = !rider_off && vld_q && !ov;
+    assign retain_en = !rider_off && (!vld_q || ov);
+
+    assign pre_integrator =
+        (SUM        & {18{update_en}}) |
+        (integrator & {18{retain_en}});
 
     always_ff@(posedge clk or negedge rst_n)begin
         if(!rst_n)
@@ -93,9 +117,9 @@ module PID#(
 
     assign ss_tmr = long_tmr[26:19];
 
-    assign D_ext = {{3{D_term[12]}},D_term};
+    assign D_ext = {{3{D_term_q[12]}},D_term_q};
     assign I_ext = {{1{I_term[14]}},I_term};
-    assign P_ext = {{1{P_term[14]}},P_term};
+    assign P_ext = {{1{P_term_q[14]}},P_term_q};
 
     assign sum = D_ext+I_ext+P_ext;
     assign PID_cntrl = (!sum[15] && |sum[14:11]) ? 12'h7FF :(sum[15] && !(&sum[14:11])) ? 12'h800 :sum[11:0];
