@@ -46,7 +46,7 @@ module SegwayMath (
     logic signed [12:0] lft_shaped;
     logic signed [12:0] rght_shaped;
 
-    // Stage 1: parallel signed partial products (unsigned timer nibbles).
+    // parallel signed partial products
     assign mult_hi = $signed(PID_cntrl) * $signed({1'b0, ss_tmr[7:4]});
     assign mult_lo = $signed(PID_cntrl) * $signed({1'b0, ss_tmr[3:0]});
 
@@ -86,8 +86,7 @@ module SegwayMath (
         end
     end
 
-    // Stage 2: exactly equivalent to (PID_cntrl * ss_tmr) >>> 8.
-    // Both shifts are arithmetic; do not shift both partial products separately by 8.
+    // (PID_cntrl * ss_tmr) >>> 8.
     assign mult_sum = mult_hi_pipe + (mult_lo_pipe >>> 4);
     assign PID_ss = mult_sum >>> 4;
 
