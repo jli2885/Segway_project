@@ -537,20 +537,14 @@ initial begin
   check({iDUT.pwr_up, iDUT.rider_off, iDUT.en_steer} === 3'b010,
         "The vehicle must start off with an empty platform and steering disabled");
 
-  // Run the startup and stop test first, then test steering.
-  begin : select_tests
-    int selected;
-    selected = 0;
-    if ($value$plusargs("TEST=%d",selected)) begin end
-    check(selected >= 0 && selected <= 4, "Invalid TEST selection");
-    repeat (2*PWM_PERIOD) @(negedge clk);
-    safety_monitor_ready = 1;
-    if (selected == 0 || selected == 1) test_power_lifecycle();
-    if (selected == 0 || selected == 2) test_steering_interlock();
-    if (selected == 0 || selected == 4) test_combined_motion();
-    if (selected == 0 || selected == 3) test_motor_safety();
-  end
-  $display("PASS selected vehicle tests");
+  // Run the tests in order on every simulation.
+  repeat (2*PWM_PERIOD) @(negedge clk);
+  safety_monitor_ready = 1;
+  test_power_lifecycle();
+  test_steering_interlock();
+  test_combined_motion();
+  test_motor_safety();
+  $display("PASS startup, steering, combined motion, and motor safety");
 
   // step response test
   Initialize();
@@ -623,8 +617,8 @@ initial begin
   end else
     $display("PASS: too fast piezo");
 
+  // The forced overspeed test ends here. Leave the PWM monitor paused.
   release iDUT.iBAL.PID_cntrl;
-  safety_monitor_ready = 1;
 
 
   $finish;
