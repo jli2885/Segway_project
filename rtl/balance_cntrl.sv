@@ -21,14 +21,13 @@ logic [7:0] ss_tmr_pipe;
 logic [11:0] steer_pot_pipe;
 logic en_steer_pipe;
 
+// Match the extra cycle introduced by the P2 PID pipeline.
 logic [7:0] ss_tmr_align;
 logic [11:0] steer_pot_align;
 logic en_steer_align;
 
 wire signed [11:0] lft_spd_math, rght_spd_math;
 wire too_fast_math;
-logic signed [11:0] lft_spd_pipe, rght_spd_pipe;
-logic too_fast_pipe;
 
 PID #(.fast_sim(fast_sim)) iPID (
     .clk(clk),
@@ -42,7 +41,7 @@ PID #(.fast_sim(fast_sim)) iPID (
     .ss_tmr(ss_tmr)
 );
 
-// Align sideband signals with the pipelined PID output.
+// P2: align sideband signals with the pipelined PID output.
 always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin
         ss_tmr_align    <= 8'd0;
@@ -92,26 +91,9 @@ SegwayMath iSegwayMath (
     .too_fast(too_fast_math)
 );
 
-// Pipeline Optimization for motor and too fast signal.
-always_ff @(posedge clk or negedge rst_n) begin
-    if (!rst_n) begin
-        lft_spd_pipe  <= 12'sd0;
-        rght_spd_pipe <= 12'sd0;
-        too_fast_pipe <= 1'b0;
-    end else if (!pwr_up) begin
-        lft_spd_pipe  <= 12'sd0;
-        rght_spd_pipe <= 12'sd0;
-        too_fast_pipe <= 1'b0;
-    end else begin
-        lft_spd_pipe  <= lft_spd_math;
-        rght_spd_pipe <= rght_spd_math;
-        too_fast_pipe <= too_fast_math;
-    end
-end
-
 // Preserve immediate power-off masking at the module outputs.
-assign lft_spd  = pwr_up ? lft_spd_pipe  : 12'sd0;
-assign rght_spd = pwr_up ? rght_spd_pipe : 12'sd0;
-assign too_fast = pwr_up ? too_fast_pipe : 1'b0;
+assign lft_spd  = (rst_n && pwr_up) ? lft_spd_math  : 12'sd0;
+assign rght_spd = (rst_n && pwr_up) ? rght_spd_math : 12'sd0;
+assign too_fast = (rst_n && pwr_up) ? too_fast_math : 1'b0;
 
 endmodule

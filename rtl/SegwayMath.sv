@@ -27,11 +27,8 @@ module SegwayMath (
     logic signed [14:0] steer_mult3;
     logic signed [12:0] steer_scaled;
     logic signed [12:0] PID_ss_ext;
-    logic signed [11:0] PID_ss_pipe;
     logic signed [12:0] steer_partial_pipe;
     logic en_steer_partial_pipe;
-    logic signed [12:0] steer_pipe;
-    logic en_steer_pipe;
     logic signed [12:0] steer_active;
 
     logic signed [12:0] lft_torque;
@@ -90,33 +87,14 @@ module SegwayMath (
     assign mult_sum = mult_hi_pipe + (mult_lo_pipe >>> 4);
     assign PID_ss = mult_sum >>> 4;
 
-    // Pipeline register 2: separate the sum from torque add/subtract.
-    always_ff @(posedge clk or negedge rst_n) begin
-        if (!rst_n) begin
-            PID_ss_pipe <= 12'sd0;
-            steer_pipe <= 13'sd0;
-            en_steer_pipe <= 1'b0;
-        end else if (!pwr_up) begin
-            PID_ss_pipe <= 12'sd0;
-            steer_pipe <= 13'sd0;
-            en_steer_pipe <= 1'b0;
-        end else begin
-            PID_ss_pipe <= PID_ss;
-            steer_pipe <= steer_partial_pipe;
-            en_steer_pipe <= en_steer_partial_pipe;
-        end
-    end
-
-    // Sign-extend after registering to avoid duplicating the sign-bit register.
-    assign PID_ss_ext = {PID_ss_pipe[11], PID_ss_pipe};
-
-    // Gate the steering operand before the arithmetic.
-    // Both motor paths share the same gated steering value.
-    assign steer_active = en_steer_pipe ? steer_pipe : 13'sd0;
+    // Merge partial-product addition and torque calculation into one stage.
+    // Steering and PID still originate from the same pipeline edge.
+    assign PID_ss_ext = {PID_ss[11], PID_ss};
+    assign steer_active = en_steer_partial_pipe ? steer_partial_pipe : 13'sd0;
     assign lft_torque = PID_ss_ext + steer_active;
     assign rght_torque = PID_ss_ext - steer_active;
 
-    // Pipeline register 3: separate torque calculation from shaping.
+    // Pipeline register 2: separate torque calculation from shaping.
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             lft_torque_pipe  <= 13'sd0;
