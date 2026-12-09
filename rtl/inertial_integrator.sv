@@ -26,7 +26,7 @@ module inertial_integrator (
     logic signed [26:0] ptch_int;
 
     // Offset compensation
-    assign ptch_rt_comp = $signed(ptch_rt) - $signed(PTCH_RT_OFFSET);
+    //assign ptch_rt_comp = $signed(ptch_rt) - $signed(PTCH_RT_OFFSET);
 
     assign AZ_comp = $signed(AZ) - $signed(AZ_OFFSET);
 
@@ -36,8 +36,11 @@ module inertial_integrator (
     assign ptch_acc = {{3{ptch_acc_product[25]}},ptch_acc_product[25:13]};
     
     // Select direction of fusion
-    assign fusion_ptch_offset = (ptch_acc > ptch) ? 17'sd1024 : -17'sd1024;
-    assign ptch_delta = fusion_ptch_offset - ptch_rt_comp;
+    //assign fusion_ptch_offset = (ptch_acc > ptch) ? 17'sd1024 : -17'sd1024;
+    //assign ptch_delta = fusion_ptch_offset - ptch_rt_comp;
+    assign ptch_delta = ((ptch_acc > ptch)
+                     ? 17'sd1104 : -17'sd944)
+                     - $signed(ptch_rt);
     // always_comb begin
     //     if (ptch_acc > ptch)
     //         fusion_ptch_offset = 27'sd1024;

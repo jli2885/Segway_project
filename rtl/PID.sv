@@ -20,6 +20,8 @@ module PID#(
     logic signed [14:0] P_term;
     logic signed [9:0] ptch_err_sat;
 
+    // P2: register the common error and the P/D terms before
+    // the integrator update and PID summation.
     logic signed [9:0] ptch_err_sat_q;
     logic signed [14:0] P_term_q;
     logic signed [12:0] D_term_q;
@@ -48,7 +50,9 @@ module PID#(
     assign ptch_err_sat = (!ptch[15] && |ptch[14:9]) ? 10'h1FF :(ptch[15] && !(&ptch[14:9])) ? 10'h200 :ptch[9:0];
     assign P_term = ptch_err_sat*P_COEFF;
 
-    
+    // Capture the error and its corresponding valid on the same edge.
+    // Keep rider_off as an immediate synchronous clear of the integrator;
+    // also discard pending updates sampled while the rider is off.
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             ptch_err_sat_q <= 10'sd0;
@@ -69,8 +73,7 @@ module PID#(
 
     // assign mux1 = ((~ov)&vld) ? SUM : integrator;
     // assign pre_integrator = rider_off ? 18'd0 : mux1;
-
-    // Logic Optimization: Flattening
+    // Logic Optimization: Elimination (Flattening)
     assign update_en = !rider_off && vld_q && !ov;
     assign retain_en = !rider_off && (!vld_q || ov);
 

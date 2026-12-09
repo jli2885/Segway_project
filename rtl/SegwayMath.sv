@@ -15,22 +15,22 @@ module SegwayMath (
     localparam logic signed [6:0]  LOW_TORQUE_BAND = 7'h2A;
     localparam logic signed [3:0]  GAIN_MULT = 4'h4;
 
-    logic signed [16:0] mult_hi;
-    logic signed [16:0] mult_lo;
-    logic signed [16:0] mult_hi_pipe;
-    logic signed [16:0] mult_lo_pipe;
-    logic signed [16:0] mult_sum;
+    logic signed [15:0] mult_hi;
+    logic signed [15:0] mult_lo;
+    logic signed [15:0] mult_hi_pipe;
+    logic signed [11:0] mult_lo_pipe;
+    logic signed [15:0] mult_sum;
     logic signed [11:0] PID_ss;
 
     logic        [11:0] steer_pot_sat;
     logic signed [12:0] steer_centered;
     logic signed [14:0] steer_mult3;
-    logic signed [12:0] steer_scaled;
+    logic signed [9:0] steer_scaled;
     logic signed [12:0] PID_ss_ext;
     logic signed [11:0] PID_ss_pipe;
-    logic signed [12:0] steer_partial_pipe;
+    logic signed [9:0] steer_partial_pipe;
     logic en_steer_partial_pipe;
-    logic signed [12:0] steer_pipe;
+    logic signed [9:0] steer_pipe;
     logic en_steer_pipe;
     logic signed [12:0] steer_active;
 
@@ -71,12 +71,12 @@ module SegwayMath (
         if (!rst_n) begin
             mult_hi_pipe <= 17'sd0;
             mult_lo_pipe <= 17'sd0;
-            steer_partial_pipe <= 13'sd0;
+            steer_partial_pipe <= 10'sd0;
             en_steer_partial_pipe <= 1'b0;
         end else if (!pwr_up) begin
             mult_hi_pipe <= 17'sd0;
             mult_lo_pipe <= 17'sd0;
-            steer_partial_pipe <= 13'sd0;
+            steer_partial_pipe <= 10'sd0;
             en_steer_partial_pipe <= 1'b0;
         end else begin
             mult_hi_pipe <= mult_hi;
@@ -94,11 +94,11 @@ module SegwayMath (
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             PID_ss_pipe <= 12'sd0;
-            steer_pipe <= 13'sd0;
+            steer_pipe <= 10'sd0;
             en_steer_pipe <= 1'b0;
         end else if (!pwr_up) begin
             PID_ss_pipe <= 12'sd0;
-            steer_pipe <= 13'sd0;
+            steer_pipe <= 10'sd0;
             en_steer_pipe <= 1'b0;
         end else begin
             PID_ss_pipe <= PID_ss;
