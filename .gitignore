@@ -1,0 +1,10 @@
+*.pvl
+*.syn
+*.mr
+*.log
+*.svf
+*.rpt
+*.mti
+*.mpf
+cksum_dir/
+work/
