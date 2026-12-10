@@ -6,7 +6,7 @@ module PWM11(
     output logic PWM1,
     output logic PWM2,
     output logic PWM_synch,
-    output logic ovr_l_blank
+    output logic ovr_I_blank
 );
 
     parameter NONOVERLAP = 11'h040;
@@ -23,7 +23,7 @@ module PWM11(
     end
 
     assign PWM_synch = ~|cnt;
-    assign ovr_l_blank = ((NONOVERLAP<cnt)&&(NONOVERLAP+128>cnt))|((NONOVERLAP+duty<cnt)&&(NONOVERLAP+duty+128>cnt));
+    assign ovr_I_blank = ((NONOVERLAP<cnt)&&(NONOVERLAP+128>cnt))|((NONOVERLAP+duty<cnt)&&(NONOVERLAP+duty+128>cnt));
 
     logic S2;
     logic R2;
